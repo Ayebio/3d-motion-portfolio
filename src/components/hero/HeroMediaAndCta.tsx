@@ -76,7 +76,7 @@ export function HeroCtaActions() {
         <button
           type="button"
           onClick={() => setShowreelOpen(true)}
-          className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-black shadow-lg outline-none hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white/60 active:scale-[0.98] sm:w-auto"
+          className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-black shadow-lg outline-none hover:bg-white/90 focus-visible:ring-2 focus-visible:ring-white/60 active:scale-[0.98] sm:w-auto"
         >
           <Play className="size-3.5 fill-black" aria-hidden="true" />
           观看 Showreel（{showreel.durationLabel}）
@@ -84,7 +84,7 @@ export function HeroCtaActions() {
 
         <a
           href={resumeHref}
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-white/35 bg-white/10 px-5 text-sm font-medium text-white backdrop-blur-md outline-none hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/50 active:scale-[0.98] sm:w-auto"
+          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium text-white backdrop-blur-md outline-none hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/50 active:scale-[0.98] sm:w-auto"
         >
           <Download className="size-4" aria-hidden="true" />
           下载简历
@@ -118,10 +118,15 @@ export function HeroCtaActions() {
                     <h3 className="text-base font-semibold text-white">
                       {PROFILE.name} · Showreel ({showreel.durationLabel})
                     </h3>
-                    {!showreel.ready && (
+                    {showreel.ready ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
+                        <Sparkles className="size-3" />
+                        1080P 有声精选混剪 · 121 BPM
+                      </span>
+                    ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
                         <Sparkles className="size-3" />
-                        90s 完整版剪辑中 · 当前为静音高光预览
+                        完整版剪辑中 · 当前为静音高光预览
                       </span>
                     )}
                   </div>

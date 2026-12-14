@@ -54,7 +54,7 @@ function QrCard({
   }
 
   return (
-    <div className="flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card/85 p-2.5 sm:p-5 shadow-sm backdrop-blur-xl transition hover:border-foreground/25">
+    <div className="flex flex-col justify-between rounded-xl border border-border/80 bg-card/85 p-2.5 sm:p-5 shadow-sm backdrop-blur-xl transition hover:border-foreground/25">
       <div>
         <div className="flex items-center justify-between gap-1.5 sm:gap-2">
           <span className="inline-flex h-5 sm:h-6 items-center gap-1 sm:gap-1.5 rounded-full border border-border/80 bg-secondary/70 px-2 sm:px-2.5 text-[10px] sm:text-[11px] leading-none font-medium text-foreground">
@@ -82,13 +82,13 @@ function QrCard({
           <button
             type="button"
             onClick={() => onZoom({ src: item.src, title: item.title, hint: item.hint })}
-            className="group relative mx-auto block aspect-[3/4] w-full max-w-[260px] overflow-hidden rounded-lg sm:rounded-xl border border-black/10 bg-white p-1 sm:p-2 shadow-sm transition hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group relative mx-auto block aspect-[3/4] w-full max-w-[260px] overflow-hidden rounded-lg border border-black/10 bg-white p-1 sm:p-2 shadow-sm transition hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`点击放大${item.title}`}
           >
             <img
               src={item.src}
               alt={`${item.title}二维码`}
-              className="h-full w-full rounded-md sm:rounded-lg object-contain"
+              className="h-full w-full rounded-md object-contain"
               loading="eager"
             />
           </button>
@@ -184,7 +184,7 @@ export function ContactQrCards() {
               type="button"
               onClick={() => setZoomed(null)}
               aria-label="关闭二维码放大窗口"
-              className="absolute right-4 top-4 rounded-md p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition"
+              className="absolute right-4 top-4 rounded-full p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition"
             >
               <X className="size-4" />
             </button>

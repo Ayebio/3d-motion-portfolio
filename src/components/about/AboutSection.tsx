@@ -69,9 +69,9 @@ export function AboutSection() {
         </div>
 
         {/* Experience Timeline + Skill Pipelines */}
-        <div className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-[1.05fr_1.15fr] lg:items-start">
+        <div className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-[1.05fr_1.15fr] lg:items-stretch">
           {/* Career Experience */}
-          <div className="rounded-2xl border border-border/80 bg-card/85 p-5 sm:p-7 shadow-sm backdrop-blur-xl">
+          <div className="flex flex-col rounded-2xl border border-border/80 bg-card/85 p-5 sm:p-7 shadow-sm backdrop-blur-xl">
             <div className="flex items-center gap-2">
               <Briefcase className="size-4 text-foreground" aria-hidden="true" />
               <h3 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">
@@ -116,7 +116,7 @@ export function AboutSection() {
           </div>
 
           {/* 4 Professional Skill Pipelines */}
-          <div className="rounded-2xl border border-border/80 bg-card/85 p-5 sm:p-7 shadow-sm backdrop-blur-xl">
+          <div className="flex flex-col rounded-2xl border border-border/80 bg-card/85 p-5 sm:p-7 shadow-sm backdrop-blur-xl">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Layers className="size-4 text-foreground" aria-hidden="true" />
@@ -130,24 +130,26 @@ export function AboutSection() {
               </span>
             </div>
 
-            <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
+            <div className="mt-5 grid flex-1 gap-3.5 sm:grid-cols-2 sm:auto-rows-fr">
               {SKILL_PIPELINES.map((group) => (
                 <div
                   key={group.title}
-                  className="rounded-xl border border-border/70 bg-secondary/35 p-4"
+                  className="flex flex-col justify-between rounded-xl border border-border/70 bg-secondary/35 p-4"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h4 className="text-sm font-semibold text-foreground">{group.title}</h4>
-                      <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                        {group.englishTitle}
-                      </p>
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-semibold text-foreground">{group.title}</h4>
+                        <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                          {group.englishTitle}
+                        </p>
+                      </div>
+                      <Cpu className="size-3.5 shrink-0 text-muted-foreground mt-0.5" aria-hidden="true" />
                     </div>
-                    <Cpu className="size-3.5 shrink-0 text-muted-foreground mt-0.5" aria-hidden="true" />
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      {group.summary}
+                    </p>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    {group.summary}
-                  </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {group.items.map((skill) => (
                       <span

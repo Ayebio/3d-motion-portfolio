@@ -9,13 +9,13 @@ const desktopNavItems = [
   { href: "/", label: "首页" },
   { href: "/#work", label: "精选作品" },
   { href: "/#about", label: "关于我" },
-  { href: "/archive", label: "全部归档" },
+  { href: "/archive", label: "更多作品" },
 ]
 
 const mobileNavItems = [
   { href: "/", mobileLabel: "首页", icon: Home },
   { href: "/#work", mobileLabel: "精选", icon: Clapperboard },
-  { href: "/archive", mobileLabel: "归档", icon: LayoutGrid },
+  { href: "/archive", mobileLabel: "更多", icon: LayoutGrid },
   { href: "/contact", mobileLabel: "联系", icon: MessageCircle },
 ]
 
@@ -106,10 +106,10 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-3.5 pt-3 sm:px-4">
-        <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-border/80 bg-background/85 px-3 backdrop-blur-2xl dark:bg-black/65 shadow-sm sm:rounded-md">
+        <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-border/80 bg-background/85 px-3 backdrop-blur-2xl dark:bg-black/65 shadow-sm sm:rounded-2xl">
           <a
             href="/"
-            className="flex items-center gap-2 rounded-full px-2 py-1.5 text-sm font-semibold tracking-tight text-foreground outline-none hover:opacity-75 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 sm:rounded-md sm:py-2"
+            className="flex items-center gap-2 rounded-full px-2 py-1.5 text-sm font-semibold tracking-tight text-foreground outline-none hover:opacity-75 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 sm:rounded-lg sm:py-2"
             aria-label="返回首页"
           >
             <span className="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -145,7 +145,7 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
               size="icon-sm"
               aria-label={mounted && theme === "light" ? "切换到深色模式" : "切换到浅色模式"}
               aria-pressed={mounted ? theme === "dark" : undefined}
-              className="rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground active:scale-95 sm:rounded-md"
+              className="rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground active:scale-95 sm:rounded-lg"
               onClick={toggleTheme}
             >
               {mounted && theme === "light" ? <Sun className="size-4" /> : <Moon className="size-4" />}
@@ -154,7 +154,7 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
             <a
               href="/contact"
               className={cn(
-                "hidden sm:inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95",
+                "hidden sm:inline-flex items-center gap-1 rounded-lg px-3.5 py-1.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95",
                 locationState.pathname.startsWith("/contact")
                   ? "bg-secondary text-foreground border border-border"
                   : "bg-primary text-primary-foreground hover:opacity-85"

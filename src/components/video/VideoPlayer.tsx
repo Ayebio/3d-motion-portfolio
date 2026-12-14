@@ -161,7 +161,7 @@ export function VideoPlayer({
 
   return (
     <div className="space-y-2.5">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border/80 bg-black shadow-2xl">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/80 bg-black shadow-2xl">
         {/* 1. Cover state: clean poster + custom centered play button */}
         {mode === "cover" && (
           <div className="relative h-full w-full">
@@ -311,7 +311,7 @@ export function VideoPlayer({
 
       {/* Subtle status & quick-switch bar when auto-switched to Bilibili */}
       {mode === "bilibili" && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-card/80 px-3.5 py-2 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-card/80 px-3.5 py-2 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5">
             <Tv className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
             {fallbackReason

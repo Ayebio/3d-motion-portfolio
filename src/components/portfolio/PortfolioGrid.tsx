@@ -85,7 +85,7 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
           <button
             type="button"
             onClick={() => setSelectedCategory("全部")}
-            className="mt-5 inline-flex h-9 items-center rounded-md border border-border bg-secondary/70 px-4 text-xs font-medium text-foreground hover:bg-secondary transition"
+            className="mt-5 inline-flex h-9 items-center rounded-full border border-border bg-secondary/70 px-4 text-xs font-medium text-foreground hover:bg-secondary transition"
           >
             查看全部作品
           </button>
@@ -105,7 +105,7 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="group relative flex flex-col overflow-hidden rounded-lg sm:rounded-xl bg-card/85 border border-border/80 hover:border-foreground/30 hover:shadow-2xl transition-all duration-300"
+                  className="group relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl bg-card/85 border border-border/80 hover:border-foreground/30 hover:shadow-2xl transition-all duration-300"
                 >
                   <a
                     href={`/projects/${project.slug}`}
@@ -135,15 +135,9 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
                         </span>
                       </div>
 
-                      {/* Desktop Top Badges: Role & Year */}
-                      <div className="hidden sm:flex absolute top-3 left-3 items-center gap-1">
-                        <span className="rounded-full bg-black/70 backdrop-blur-md px-2.5 py-1 text-[11px] font-medium text-white/95 border border-white/15 shadow-sm">
-                          {project.role}
-                        </span>
-                      </div>
-
+                      {/* Desktop Top Badge: Date only (Plan B clean gallery frame) */}
                       <div className="hidden sm:block absolute top-3 right-3">
-                        <span className="rounded-full bg-black/70 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-white/90 border border-white/15">
+                        <span className="rounded-full bg-black/65 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-white/90 border border-white/15">
                           {project.dateLabel || project.year}
                         </span>
                       </div>
@@ -161,10 +155,12 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
                       <div>
                         <div className="hidden sm:flex items-center justify-between gap-2">
                           <p className="text-xs font-medium text-muted-foreground truncate">
-                            {project.client || "商业合作项目"}
+                            <span>{project.client || "商业合作项目"}</span>
+                            <span className="mx-1.5 opacity-45">·</span>
+                            <span className="font-normal text-muted-foreground/80">{project.role}</span>
                           </p>
                           {project.deliverables && (
-                            <span className="inline-block shrink-0 text-[10px] font-mono text-muted-foreground bg-secondary px-2 py-0.5 rounded border border-border/60">
+                            <span className="inline-block shrink-0 text-[10px] font-mono text-muted-foreground bg-secondary px-2 py-0.5 rounded-sm border border-border/60">
                               {project.deliverables.split(" · ").slice(1).join(" · ") || project.deliverables}
                             </span>
                           )}
@@ -180,14 +176,12 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
                         <span className="shrink-0 text-[10px] text-muted-foreground/80">{project.role}</span>
                       </div>
 
-                      {/* Desktop bottom row */}
-                      <div className="hidden sm:flex mt-4 items-center justify-between border-t border-border/60 pt-3">
-                        <div className="flex flex-wrap gap-1.5">
-                          <span className="text-xs text-muted-foreground">
-                            {project.category}
-                          </span>
-                        </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
+                      {/* Desktop bottom row: project craft keywords + CTA */}
+                      <div className="hidden sm:flex mt-4 items-center justify-between gap-2 border-t border-border/60 pt-3">
+                        <span className="truncate text-xs text-muted-foreground">
+                          {project.keywords.join(" · ")}
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
                           查看案例
                           <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </span>

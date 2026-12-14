@@ -34,11 +34,11 @@ export const PROFILE = {
    * 剪完 90s 完整版 Showreel 后，直接放至 public/videos/showreel.mp4 并把 ready 改为 true 即可无缝切换。
    */
   showreel: {
-    ready: false,
+    ready: true,
     src: "/videos/showreel.mp4",
     previewLoopSrc: "/videos/hero-loop.mp4",
     posterSrc: "/thumbnails/hero-poster.jpg",
-    durationLabel: "90s",
+    durationLabel: "65s",
   },
   /**
    * 简历配置：

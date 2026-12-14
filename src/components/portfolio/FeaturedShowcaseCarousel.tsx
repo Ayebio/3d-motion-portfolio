@@ -339,7 +339,7 @@ export function FeaturedShowcaseCarousel({ projects }: FeaturedShowcaseCarouselP
                   {isCompact ? (
                     /* MOBILE-ONLY SPLIT CARD: Pre-mounted <video> enables single-tap playback on iOS & WeChat */
                     <div
-                      className={`group relative overflow-hidden rounded-[20px] border bg-card transition-shadow duration-500 ${
+                      className={`group relative overflow-hidden rounded-2xl border bg-card transition-shadow duration-500 ${
                         isActive
                           ? "border-border/80 shadow-[0_20px_50px_-18px_rgba(0,0,0,0.35)] dark:border-white/15"
                           : "border-border/40 shadow-none"
@@ -456,7 +456,7 @@ export function FeaturedShowcaseCarousel({ projects }: FeaturedShowcaseCarouselP
                   ) : (
                     /* DESKTOP APPLE CINEMA CARD — pre-mounted <video> for instant single-click playback */
                     <div
-                      className={`group relative overflow-hidden rounded-[24px] border bg-neutral-950 transition-shadow duration-700 ${
+                      className={`group relative overflow-hidden rounded-2xl border bg-neutral-950 transition-shadow duration-700 ${
                         isActive
                           ? "border-border/80 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] dark:border-white/15 dark:shadow-[0_36px_100px_-24px_rgba(0,0,0,0.9)]"
                           : "border-border/40 shadow-none"

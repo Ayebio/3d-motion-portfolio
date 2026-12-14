@@ -25,6 +25,7 @@ export interface PortfolioProject {
   videoSrc?: string
   description: string
   highlights?: string[]
+  keywords: [string, string]
   tags: string[]
   images: PortfolioImage[]
 }
@@ -784,12 +785,12 @@ const portfolioVideos: PortfolioVideo[] = [
   {
     id: "aigc-drone",
     rawTitle: "260201_AIGC无人机组装穿梭",
-    displayTitle: "AIGC 无人机林间组装穿梭",
+    displayTitle: "无人机林间组装穿梭",
     year: "2026",
     featured: true,
     role: "AIGC Film",
     category: "AIGC",
-    client: "个人 AIGC 创作",
+    client: "个人创作",
     tools: ["Seedance", "After Effects", "Premiere Pro"],
     deliverables: "1280×720 · 24fps · 14s",
     description: "全流程 AI 生成的无人机空中爆炸组装与林间高速穿梭短片，在金属机械零件质感、光学双摄云台结构与晨雾针叶林光影之间实现电影级动态呈现。",
@@ -811,9 +812,9 @@ const portfolioVideos: PortfolioVideo[] = [
     featured: true,
     role: "AIGC Visual",
     category: "AIGC",
-    client: "个人 AIGC 创作",
+    client: "个人创作",
     tools: ["Seedance", "After Effects"],
-    deliverables: "2546×1080 · 2.35:1 动态视觉海报",
+    deliverables: "2546×1080 · 2.35:1 动态海报",
     description: "2026 新春主题 AIGC 国风动态海报系列「祥瑞迎春」，以低机位超广角电影构图塑造气势磅礴的红金醒狮与舞狮群像。",
     highlights: [
       "电影宽银幕视觉张力：2.35:1 超广角仰拍配合漫天飞舞落叶动态模糊，强化醒狮腾跃而出的冲击感",
@@ -1001,6 +1002,58 @@ function formatDateLabel(rawTitle: string, year: string) {
   return match ? `20${match[1]}.${match[2]}` : year
 }
 
+const PROJECT_KEYWORDS: Record<string, [string, string]> = {
+  senw5VrE0z4: ["双芯解构", "雪景耐候"],
+  HVWFA1Y2ed8: ["电机拆解", "数显交互"],
+  Cf2fGJo0SOc: ["航空涡轮", "触控微距"],
+  "qyhym-Ghnu8": ["透视拆解", "日食光影"],
+  c0d6gls0Ib4: ["阵列亮相", "水下焦散"],
+  dGm1MYww7Lc: ["气流光轨", "蜂窝材质"],
+  "0PpaLPon3PU": ["AR 测绘", "生态联动"],
+  irNQLLKmoCo: ["实景 AR", "建筑剖面"],
+  "1tnOPYVuoEE": ["X 光透视", "泳池剖面"],
+  "6VGydJbip1s": ["触控交互", "OTA 动效"],
+  "42ClSeIV4js": ["布料模拟", "传动拆解"],
+  VbcW7ioOVVw: ["热流转场", "暗调棚拍"],
+  WEZo1cDnUBc: ["声波视觉", "涡轮爆炸"],
+  "ki6b6e-i_sE": ["风洞光轨", "极光夜景"],
+  iZniQWRyigA: ["宽画幅叙事", "光储场景"],
+  NrYIxH9fVyw: ["超跑棚拍", "雾效疾驰"],
+  eumcOho7TVk: ["吸力可视化", "水体爬壁"],
+  "ItI2-Q-3TDk": ["虚拟展厅", "智造叙事"],
+  "yWSxNQVz-wo": ["水陆协同", "高速转场"],
+  "GGaCdA6-Jh4": ["OLED 交互", "日夜切换"],
+  H6KBnHvM4ok: ["水花包裹", "水质 UI"],
+  BdproiyjRHw: ["半透结构", "换热流体"],
+  H3qqhwwCsSs: ["多品联展", "大屏视觉"],
+  Jg4NlfRlo8w: ["能量 HUD", "弧形庭院"],
+  zGIfQZ3O5FU: ["三目拆解", "静音驱动"],
+  "-ySnmqpeko4": ["实拍融合", "诗意氛围"],
+  NwEumpzzvRI: ["金属光影", "海景家居"],
+  "82qjZGJv_Mk": ["赛道场景", "双机竞速"],
+  f18Cvt1J70k: ["超宽展幕", "动能排版"],
+  JopwBrujYL0: ["赛车转场", "芯片解构"],
+  xLh884PvWGQ: ["雷达避障", "全地形演示"],
+  OWM6lq4wf6s: ["木纹材质", "核心透视"],
+  fZ_4P0n0TKs: ["AI 芯片", "冬日泳池"],
+  ildUoVK9Z9s: ["旋涡拆解", "旋钮交互"],
+  "7llZUvmVtqI": ["池底巡航", "爬壁清扫"],
+  "3ZJdMOC3Uz4": ["爆炸拆解", "能耗可视化"],
+  GHSxftOKDvk: ["全变频流体", "水线清扫"],
+  siKaN6rGN0I: ["半透风道", "AI 语音交互"],
+  "2vkjldJEUMY": ["暗调棚拍", "换热流体"],
+  "B-Vwlw6snrk": ["全息界面", "线框建筑"],
+  "igarden-x26": ["核心解构", "电价 HUD"],
+  "aigc-drone": ["空中组装", "林间跟拍"],
+  "aigc-lion-dance": ["国风材质", "宽银幕构图"],
+  "igarden-hvac-2610": ["多孔金属", "能效透视"],
+  "mr-wow-heat-pump": ["透明核芯", "电价排程"],
+}
+
+function getKeywords(id: string): [string, string] {
+  return PROJECT_KEYWORDS[id] || ["产品渲染", "动态视觉"]
+}
+
 const orderedPortfolioVideos = portfolioVideos
   .map((video, originalIndex) => ({ video, originalIndex }))
   .sort((a, b) => getDateCode(b.video.rawTitle) - getDateCode(a.video.rawTitle))
@@ -1025,6 +1078,7 @@ export const projects: PortfolioProject[] = orderedPortfolioVideos.map(({ video,
     videoSrc: video.hasVideo === false ? undefined : `/videos/work-${String(originalIndex + 1).padStart(2, "0")}.mp4`,
     description: video.description,
     highlights: video.highlights,
+    keywords: getKeywords(video.id),
     tags: getTags(video.rawTitle),
     images: [
       {

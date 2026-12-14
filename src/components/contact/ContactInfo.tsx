@@ -32,7 +32,7 @@ export function ContactInfo() {
       {/* Direct Contact Cards */}
       <div className="grid gap-3 sm:grid-cols-2">
         {/* WeChat Card */}
-        <div className="flex flex-col justify-between rounded-xl border border-border/80 bg-card/80 p-4 backdrop-blur-xl transition hover:border-foreground/30">
+        <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card/80 p-4 backdrop-blur-xl transition hover:border-foreground/30">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               <MessageSquare className="size-3.5 text-emerald-500" />
@@ -41,7 +41,7 @@ export function ContactInfo() {
             <button
               type="button"
               onClick={() => copyToClipboard(WECHAT_ID, "wechat")}
-              className="flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium text-primary hover:bg-primary/10 transition"
+              className="flex items-center gap-1 rounded-sm px-2 py-0.5 text-[11px] font-medium text-primary hover:bg-primary/10 transition"
             >
               {copiedType === "wechat" ? (
                 <>
@@ -62,7 +62,7 @@ export function ContactInfo() {
         </div>
 
         {/* Email Card */}
-        <div className="flex flex-col justify-between rounded-xl border border-border/80 bg-card/80 p-4 backdrop-blur-xl transition hover:border-foreground/30">
+        <div className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card/80 p-4 backdrop-blur-xl transition hover:border-foreground/30">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               <Mail className="size-3.5" />
@@ -71,7 +71,7 @@ export function ContactInfo() {
             <button
               type="button"
               onClick={() => copyToClipboard(EMAIL, "email")}
-              className="flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium text-primary hover:bg-primary/10 transition"
+              className="flex items-center gap-1 rounded-sm px-2 py-0.5 text-[11px] font-medium text-primary hover:bg-primary/10 transition"
             >
               {copiedType === "email" ? (
                 <>

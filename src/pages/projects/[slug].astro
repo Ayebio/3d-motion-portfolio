@@ -33,22 +33,35 @@ function getProjectImageSrc(p: PortfolioProject) {
   const img = p.images[0]
   return typeof img.src === "string" ? img.src : img.src.src
 }
+
+function splitHighlight(item: string) {
+  const idx = item.indexOf("：")
+  if (idx === -1) {
+    return { heading: "", body: item }
+  }
+  return {
+    heading: item.slice(0, idx),
+    body: item.slice(idx + 1),
+  }
+}
+
+const parsedHighlights = (project.highlights || []).map(splitHighlight)
 ---
 
 <BaseLayout title={`${project.title} | Yang Zongye · 三维产品动态设计师`} description={project.description} image={heroImageSrc}>
   <article class="pb-16 pt-18 sm:pb-24 sm:pt-20">
-    {/* Hero Section inside theme-safe dark cinema frame */}
+    {/* Compact Cinematic Header (description moved below with highlights so video leads above the fold) */}
     <section class="px-3.5 sm:px-6">
-      <div class="relative isolate mx-auto flex min-h-0 max-w-6xl flex-col justify-end overflow-hidden rounded-2xl border border-border/60 bg-neutral-950 px-5 pb-7 pt-7 shadow-soft-lg sm:min-h-[46svh] sm:px-10 sm:pb-12 sm:pt-14">
+      <div class="relative isolate mx-auto flex max-w-6xl flex-col justify-end overflow-hidden rounded-2xl border border-border/60 bg-neutral-950 px-5 py-6 shadow-soft-lg sm:px-10 sm:py-9">
         <img
           src={heroImageSrc}
           alt={heroImage.alt}
-          class="absolute inset-0 -z-20 h-full w-full object-cover opacity-50 filter blur-sm scale-105"
+          class="absolute inset-0 -z-20 h-full w-full object-cover opacity-45 filter blur-sm scale-105"
           loading="eager"
         />
-        <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,8,8,0.4),rgba(8,8,8,0.86)_75%,rgba(8,8,8,0.96))]"></div>
+        <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,8,8,0.45),rgba(8,8,8,0.84)_72%,rgba(8,8,8,0.95))]"></div>
 
-        <div class="mb-5 flex flex-wrap items-center gap-2 sm:mb-6">
+        <div class="mb-4 flex flex-wrap items-center gap-2 sm:mb-5">
           <a
             href="/#work"
             class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md hover:bg-white/15 hover:text-white transition-all active:scale-95"
@@ -60,187 +73,217 @@ function getProjectImageSrc(p: PortfolioProject) {
             href="/archive"
             class="inline-flex w-fit items-center rounded-full border border-white/15 bg-black/30 px-3.5 py-1.5 text-xs font-medium text-white/75 backdrop-blur-md hover:bg-white/15 hover:text-white transition-all active:scale-95"
           >
-            全部作品归档
+            更多作品
           </a>
         </div>
 
-        <div class="mb-3 flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-black shadow-sm">
-            {project.role}
-          </span>
-          <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/85 backdrop-blur-md">
-            {project.category}
-          </span>
-          <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-mono text-white/85 backdrop-blur-md">
-            {project.dateLabel || project.year}
-          </span>
-        </div>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div class="mb-2.5 flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-black shadow-sm">
+                {project.role}
+              </span>
+              <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/85 backdrop-blur-md">
+                {project.category}
+              </span>
+              <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-mono text-white/85 backdrop-blur-md">
+                {project.dateLabel || project.year}
+              </span>
+            </div>
 
-        <h1 class="text-balance text-2xl font-bold tracking-tight text-white sm:text-5xl">
-          {project.title}
-        </h1>
-        <p class="mt-3 max-w-3xl text-xs leading-relaxed text-white/80 sm:mt-4 sm:text-base">
-          {project.description}
-        </p>
+            <h1 class="text-balance text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              {project.title}
+            </h1>
+          </div>
+        </div>
       </div>
     </section>
 
-    {/* Video & Specs Section */}
-    <section class="px-4 py-8 sm:px-6 sm:py-12">
-      <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_340px]">
-        {/* Main Video / Poster Showcase Box */}
-        <div class="space-y-4">
-          {project.videoSrc ? (
-            <VideoPlayer
-              client:load
-              title={project.title}
-              videoSrc={project.videoSrc}
-              posterUrl={heroImageSrc}
-              bilibiliUrl={project.bilibiliUrl}
-              youtubeUrl={project.videoUrl}
-            />
-          ) : (
-            <div class="space-y-4">
-              {project.images.map((img, idx) => {
-                const src = typeof img.src === "string" ? img.src : img.src.src
-                return (
-                  <figure class="overflow-hidden rounded-xl border border-border/80 bg-black shadow-2xl">
-                    <img
-                      src={src}
-                      alt={img.alt}
-                      class="w-full h-auto object-cover"
-                      loading={idx === 0 ? "eager" : "lazy"}
-                    />
-                  </figure>
-                )
-              })}
-            </div>
-          )}
+    {/* Video Stage + Compact Specs Sidebar, followed by Unified Overview & Highlights */}
+    <section class="px-3.5 py-6 sm:px-6 sm:py-8">
+      <div class="mx-auto max-w-6xl space-y-6">
+        {/* Row 1: Larger Video Stage (~73% width) + Aligned Project Info Sidebar */}
+        <div
+          class={`grid gap-6 lg:grid-cols-[1fr_280px] ${
+            project.videoSrc ? "lg:items-stretch" : "lg:items-start"
+          }`}
+        >
+          {/* Main Video / Poster Showcase Box */}
+          <div class="min-w-0">
+            {project.videoSrc ? (
+              <VideoPlayer
+                client:load
+                title={project.title}
+                videoSrc={project.videoSrc}
+                posterUrl={heroImageSrc}
+                bilibiliUrl={project.bilibiliUrl}
+                youtubeUrl={project.videoUrl}
+              />
+            ) : (
+              <div class="space-y-4">
+                {project.images.map((img, idx) => {
+                  const src = typeof img.src === "string" ? img.src : img.src.src
+                  return (
+                    <figure class="overflow-hidden rounded-2xl border border-border/80 bg-black shadow-2xl">
+                      <img
+                        src={src}
+                        alt={img.alt}
+                        class="w-full h-auto object-cover"
+                        loading={idx === 0 ? "eager" : "lazy"}
+                      />
+                    </figure>
+                  )
+                })}
+              </div>
+            )}
+          </div>
 
-          {(project.bilibiliUrl || project.videoUrl || project.xiaohongshuUrl) && (
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 bg-card/80 px-4 py-3 text-xs">
-              <span class="flex items-center gap-1.5 text-muted-foreground">
-                <Tv className="size-3.5 text-primary" />
-                {project.xiaohongshuUrl && !project.bilibiliUrl && !project.videoUrl
-                  ? "查看小红书发布原帖（支持动态效果与互动评论）："
-                  : "备用外部播放线路（若当前网络加载较慢可切换）："}
-              </span>
-              <div class="flex flex-wrap items-center gap-2">
-                {project.xiaohongshuUrl && (
-                  <a
-                    href={project.xiaohongshuUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="inline-flex items-center gap-1 rounded-md border border-border bg-secondary/70 px-3 py-1.5 font-medium text-foreground hover:bg-secondary transition"
-                  >
-                    小红书查看原帖
-                    <ExternalLink className="size-3 text-muted-foreground" />
-                  </a>
-                )}
-                {project.bilibiliUrl && (
-                  <a
-                    href={project.bilibiliUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="inline-flex items-center gap-1 rounded-md border border-border bg-secondary/70 px-3 py-1.5 font-medium text-foreground hover:bg-secondary transition"
-                  >
-                    Bilibili 观看（国内直连）
-                    <ExternalLink className="size-3 text-muted-foreground" />
-                  </a>
-                )}
-                {project.videoUrl && (
-                  <a
-                    href={project.videoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="inline-flex items-center gap-1 rounded-md border border-border bg-secondary/70 px-3 py-1.5 font-medium text-foreground hover:bg-secondary transition"
-                  >
-                    YouTube 观看（海外）
-                    <ExternalLink className="size-3 text-muted-foreground" />
-                  </a>
-                )}
+          {/* Sidebar Specifications */}
+          <aside class={project.videoSrc ? "flex flex-col" : "lg:sticky lg:top-20"}>
+            <div class="flex flex-1 flex-col justify-between rounded-2xl border border-border/80 bg-card/85 p-5 backdrop-blur-xl space-y-4">
+              <div class="space-y-4">
+                <h2 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  Project Info / 项目信息
+                </h2>
+
+                <div class="space-y-3.5 text-sm divide-y divide-border/60">
+                  <div class="pt-3 first:pt-0">
+                    <p class="text-xs text-muted-foreground flex items-center gap-1.5">
+                      <Briefcase className="size-3.5" />
+                      品牌 / 客户
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-foreground">{project.client || "商业合作项目"}</p>
+                  </div>
+
+                  <div class="pt-3">
+                    <p class="text-xs text-muted-foreground flex items-center gap-1.5">
+                      <UserCheck className="size-3.5" />
+                      个人职责
+                    </p>
+                    <p class="mt-1 text-xs leading-relaxed font-medium text-foreground">
+                      {project.responsibilities}
+                    </p>
+                  </div>
+
+                  <div class="pt-3">
+                    <p class="text-xs text-muted-foreground flex items-center gap-1.5">
+                      <Calendar className="size-3.5" />
+                      年份
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-foreground">{project.dateLabel || project.year}</p>
+                  </div>
+
+                  {project.deliverables && (
+                    <div class="pt-3">
+                      <p class="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <Monitor className="size-3.5" />
+                        交付规格
+                      </p>
+                      <p class="mt-1 font-mono text-xs text-foreground/90">{project.deliverables}</p>
+                    </div>
+                  )}
+
+                  <div class="pt-3">
+                    <p class="text-xs text-muted-foreground mb-2">项目标签</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span class="rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          )}
+          </aside>
+        </div>
 
-          {project.highlights && project.highlights.length > 0 && (
-            <div class="rounded-xl border border-border/70 bg-card/80 p-6 backdrop-blur-xl">
-              <h2 class="text-base font-semibold text-foreground">项目要点</h2>
-              <ul class="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground list-disc pl-5">
-                {project.highlights.map((item) => (
-                  <li>{item}</li>
+        {/* Optional External Playback Links Bar */}
+        {(project.bilibiliUrl || project.videoUrl || project.xiaohongshuUrl) && (
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card/80 px-5 py-3 text-xs backdrop-blur-xl">
+            <span class="flex items-center gap-1.5 text-muted-foreground">
+              <Tv className="size-3.5 text-primary" />
+              {project.xiaohongshuUrl && !project.bilibiliUrl && !project.videoUrl
+                ? "查看小红书发布原帖（支持动态效果与互动评论）："
+                : "备用外部播放线路（若当前网络加载较慢可切换）："}
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              {project.xiaohongshuUrl && (
+                <a
+                  href={project.xiaohongshuUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center gap-1 rounded-md border border-border bg-secondary/70 px-3 py-1.5 font-medium text-foreground hover:bg-secondary transition"
+                >
+                  小红书查看原帖
+                  <ExternalLink className="size-3 text-muted-foreground" />
+                </a>
+              )}
+              {project.bilibiliUrl && (
+                <a
+                  href={project.bilibiliUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center gap-1 rounded-md border border-border bg-secondary/70 px-3 py-1.5 font-medium text-foreground hover:bg-secondary transition"
+                >
+                  Bilibili 观看（国内直连）
+                  <ExternalLink className="size-3 text-muted-foreground" />
+                </a>
+              )}
+              {project.videoUrl && (
+                <a
+                  href={project.videoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center gap-1 rounded-md border border-border bg-secondary/70 px-3 py-1.5 font-medium text-foreground hover:bg-secondary transition"
+                >
+                  YouTube 观看（海外）
+                  <ExternalLink className="size-3 text-muted-foreground" />
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Row 2: Unified Project Overview (Description) + Highlights Bento */}
+        <div class="rounded-2xl border border-border/80 bg-card/85 p-5 sm:p-7 backdrop-blur-xl">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              Project Overview / 项目简介
+            </p>
+            <p class="mt-2.5 max-w-4xl text-sm leading-relaxed text-foreground/90 sm:text-[15px] sm:leading-7">
+              {project.description}
+            </p>
+          </div>
+
+          {parsedHighlights.length > 0 && (
+            <div class="mt-6 border-t border-border/60 pt-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                Key Highlights / 项目要点
+              </p>
+              <div class="mt-4 grid gap-3.5 sm:grid-cols-3">
+                {parsedHighlights.map((item, idx) => (
+                  <div class="rounded-xl border border-border/70 bg-secondary/35 p-4">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-[11px] font-semibold text-muted-foreground">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      {item.heading && (
+                        <h3 class="text-sm font-semibold tracking-tight text-foreground">
+                          {item.heading}
+                        </h3>
+                      )}
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           )}
         </div>
-
-        {/* Sidebar Specifications */}
-        <aside class="space-y-6">
-          <div class="rounded-xl border border-border/80 bg-card/85 p-6 backdrop-blur-xl space-y-5">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Project Info / 项目信息
-            </h2>
-
-            <div class="space-y-4 text-sm divide-y divide-border/60">
-              <div class="pt-3 first:pt-0">
-                <p class="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Briefcase className="size-3.5" />
-                  品牌 / 客户
-                </p>
-                <p class="mt-1 font-medium text-foreground">{project.client || "商业合作项目"}</p>
-              </div>
-
-              <div class="pt-3">
-                <p class="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <UserCheck className="size-3.5" />
-                  个人职责
-                </p>
-                <p class="mt-1 text-xs leading-relaxed font-medium text-foreground">
-                  {project.responsibilities}
-                </p>
-              </div>
-
-              <div class="pt-3">
-                <p class="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Calendar className="size-3.5" />
-                  年份
-                </p>
-                <p class="mt-1 font-medium text-foreground">{project.dateLabel || project.year}</p>
-              </div>
-
-              {project.deliverables && (
-                <div class="pt-3">
-                  <p class="text-xs text-muted-foreground flex items-center gap-1.5">
-                    <Monitor className="size-3.5" />
-                    交付规格
-                  </p>
-                  <p class="mt-1 font-mono text-xs text-foreground/90">{project.deliverables}</p>
-                </div>
-              )}
-
-              <div class="pt-3">
-                <p class="text-xs text-muted-foreground mb-2">项目标签</p>
-                <div class="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span class="rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-2">
-              <a
-                href="/contact"
-                class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-medium text-primary-foreground outline-none hover:opacity-90 active:scale-95 transition-all shadow-md"
-              >
-                面试联系 / 商务合作
-              </a>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
 
@@ -255,7 +298,7 @@ function getProjectImageSrc(p: PortfolioProject) {
           {/* Previous Card */}
           <a
             href={`/projects/${prevProject.slug}`}
-            class="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-border/80 bg-card/80 p-4 transition-all hover:border-foreground/30 hover:bg-card hover:shadow-lg active:scale-[0.99]"
+            class="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border/80 bg-card/80 p-4 transition-all hover:border-foreground/30 hover:bg-card hover:shadow-lg active:scale-[0.99]"
           >
             <div class="relative size-20 shrink-0 overflow-hidden rounded-lg bg-secondary">
               <img
@@ -279,7 +322,7 @@ function getProjectImageSrc(p: PortfolioProject) {
           {/* Next Card */}
           <a
             href={`/projects/${nextProject.slug}`}
-            class="group relative flex items-center justify-between gap-4 overflow-hidden rounded-xl border border-border/80 bg-card/80 p-4 transition-all hover:border-foreground/30 hover:bg-card hover:shadow-lg active:scale-[0.99]"
+            class="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border/80 bg-card/80 p-4 transition-all hover:border-foreground/30 hover:bg-card hover:shadow-lg active:scale-[0.99]"
           >
             <div class="min-w-0 flex-1 text-left sm:text-right">
               <span class="flex items-center gap-1 text-[11px] font-medium text-muted-foreground justify-start sm:justify-end group-hover:text-primary transition-colors">

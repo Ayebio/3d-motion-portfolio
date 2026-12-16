@@ -121,7 +121,7 @@ export function HeroCtaActions() {
                     {showreel.ready ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
                         <Sparkles className="size-3" />
-                        1080P 有声精选混剪 · 121 BPM
+                        1080P 有声精选混剪 · 30fps
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">

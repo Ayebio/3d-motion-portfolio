@@ -38,7 +38,7 @@ export const PROFILE = {
     src: "/videos/showreel.mp4",
     previewLoopSrc: "/videos/hero-loop.mp4",
     posterSrc: "/thumbnails/hero-poster.jpg",
-    durationLabel: "65s",
+    durationLabel: "68s",
   },
   /**
    * 简历配置：

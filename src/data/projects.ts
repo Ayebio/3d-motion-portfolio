@@ -875,6 +875,26 @@ const portfolioVideos: PortfolioVideo[] = [
     thumbnailWidth: 1920,
     thumbnailHeight: 1080,
   },
+  {
+    id: "igarden-inver-x5",
+    rawTitle: "261216_iGarden Inver X5暖通热泵",
+    displayTitle: "iGarden Inver X5 暖通热泵",
+    year: "2026",
+    featured: true,
+    role: "Product PV",
+    category: "暖通热泵",
+    client: "iGarden",
+    deliverables: "1920×1080 · 24fps · 76s",
+    description: "2026 年 12 月 iGarden R-290 暖通热泵 Inver X5 商业发布片，以 3D + AI 电影感居家叙事串联首创全铝合金多孔机身、冻雨除霜测试、COP 5.0 透明压缩机拆解与 -5°C 全屋恒温智控体验。",
+    highlights: [
+      "首创铝合金与实景叙事：融合家庭归家、雪夜行车与 AIOT 远程控温实拍感镜头，呈现全铝合金多孔格栅 Inver X5 机身美学",
+      "冻雨除霜与核心透视：冰霜覆壳除霜特写衔接涡轮风叶与 COP 5.0 透明压缩机微距拆解，硬核演绎高能效换热结构",
+      "冬日全屋恒温与智控：直观刻画 -5°C 100% 满载制热雪夜庭院冷暖反差，搭配 4 寸室内彩屏交互烘托温暖居家氛围",
+    ],
+    videoUrl: "",
+    thumbnailWidth: 1920,
+    thumbnailHeight: 1080,
+  },
 ]
 
 function getRole(title: string) {
@@ -1048,6 +1068,7 @@ const PROJECT_KEYWORDS: Record<string, [string, string]> = {
   "aigc-lion-dance": ["国风材质", "宽银幕构图"],
   "igarden-hvac-2610": ["多孔金属", "能效透视"],
   "mr-wow-heat-pump": ["透明核芯", "电价排程"],
+  "igarden-inver-x5": ["冻雨除霜", "实景叙事"],
 }
 
 function getKeywords(id: string): [string, string] {

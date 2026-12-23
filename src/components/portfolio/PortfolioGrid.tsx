@@ -16,6 +16,27 @@ function getImageSource(project: PortfolioProject) {
 
 export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string>("全部")
+  const filters = React.useRef<HTMLDivElement>(null)
+
+  // 分类与当前历史记录绑定，纵向位置由 Astro 路由恢复。
+  React.useLayoutEffect(() => {
+    const category = history.state?.archiveCategory
+    if (PROJECT_CATEGORIES.includes(category)) setSelectedCategory(category)
+  }, [])
+
+  React.useLayoutEffect(() => {
+    const bar = filters.current
+    const active = bar?.querySelector("button[aria-pressed=true]")
+    if (bar && active && bar.scrollWidth > bar.clientWidth) {
+      const offset = active.getBoundingClientRect().left - bar.getBoundingClientRect().left
+      bar.scrollLeft += offset - (bar.clientWidth - active.clientWidth) / 2
+    }
+  }, [selectedCategory])
+
+  function selectCategory(category: string) {
+    history.replaceState({ ...history.state, archiveCategory: category }, "")
+    setSelectedCategory(category)
+  }
 
   const filteredProjects = React.useMemo(() => {
     if (selectedCategory === "全部") {
@@ -28,7 +49,7 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
     <div className="space-y-7 sm:space-y-10">
       {/* Category Tabs Filter: horizontal swipe bar on mobile, centered wrap on desktop */}
       {showFilter && (
-        <div className="flex flex-nowrap items-center justify-start gap-2 overflow-x-auto pb-1 -mx-3.5 px-3.5 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap sm:justify-center">
+        <div ref={filters} className="flex flex-nowrap items-center justify-start gap-2 overflow-x-auto pb-1 -mx-3.5 px-3.5 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap sm:justify-center">
           {PROJECT_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category
             const count =
@@ -41,7 +62,8 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
               <button
                 key={category}
                 type="button"
-                onClick={() => setSelectedCategory(category)}
+                aria-pressed={isSelected}
+                onClick={() => selectCategory(category)}
                 className={`relative shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 text-xs font-medium rounded-full transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   isSelected
                     ? "text-primary-foreground font-semibold shadow-md"
@@ -84,7 +106,7 @@ export function PortfolioGrid({ projects, showFilter = true }: PortfolioGridProp
           </p>
           <button
             type="button"
-            onClick={() => setSelectedCategory("全部")}
+            onClick={() => selectCategory("全部")}
             className="mt-5 inline-flex h-9 items-center rounded-full border border-border bg-secondary/70 px-4 text-xs font-medium text-foreground hover:bg-secondary transition"
           >
             查看全部作品

@@ -33,14 +33,13 @@ export function HeroBackgroundVideo() {
       <img
         src={PROFILE.showreel.posterSrc}
         alt="Yang Zongye 三维产品动态作品主视觉"
-        className="absolute inset-0 -z-20 h-full w-full object-cover opacity-60 brightness-90 contrast-105"
+        className="absolute inset-0 -z-20 h-[60%] w-full object-cover sm:h-[80%] lg:left-[16%] lg:h-full"
         loading="eager"
       />
       <video
         ref={videoRef}
         src={PROFILE.showreel.previewLoopSrc}
         poster={PROFILE.showreel.posterSrc}
-        autoPlay
         muted
         loop
         playsInline
@@ -48,8 +47,8 @@ export function HeroBackgroundVideo() {
         onPlaying={() => setVideoReady(true)}
         {...WECHAT_INLINE_ATTRS}
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover brightness-90 contrast-105 transition-opacity duration-700 ${
-          videoReady ? "opacity-60" : "opacity-0"
+        className={`pointer-events-none absolute inset-0 -z-20 h-[60%] w-full object-cover transition-opacity duration-700 motion-reduce:hidden sm:h-[80%] lg:left-[16%] lg:h-full ${
+          videoReady ? "opacity-100" : "opacity-0"
         }`}
       />
     </>
@@ -58,7 +57,7 @@ export function HeroBackgroundVideo() {
 
 export function HeroCtaActions() {
   const [showreelOpen, setShowreelOpen] = React.useState(false)
-  const { showreel, resumeHref } = PROFILE
+  const { showreel, resumePdf } = PROFILE
   const activeVideoSrc = showreel.ready ? showreel.src : showreel.previewLoopSrc
 
   React.useEffect(() => {
@@ -72,7 +71,7 @@ export function HeroCtaActions() {
 
   return (
     <>
-      <div className="mt-6 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+      <div className="mt-6 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
         <button
           type="button"
           onClick={() => setShowreelOpen(true)}
@@ -83,11 +82,12 @@ export function HeroCtaActions() {
         </button>
 
         <a
-          href={resumeHref}
+          href={resumePdf}
+          download="Yang-Zongye-Resume.pdf"
           className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium text-white backdrop-blur-md outline-none hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/50 active:scale-[0.98] sm:w-auto"
         >
           <Download className="size-4" aria-hidden="true" />
-          下载简历
+          下载简历 PDF
         </a>
       </div>
 
@@ -132,8 +132,8 @@ export function HeroCtaActions() {
                   </div>
                   <p className="mt-1 text-xs text-white/65">
                     {showreel.ready
-                      ? "近 4 年出海智能硬件 3D 产品发布片、结构解构与 3D + AI 镜头精选混剪。"
-                      : "完整 90 秒有声 Showreel 正在精剪更新中，下方可先预览核心镜头或直接浏览 9 部完整精选案例。"}
+                      ? "智能硬件发布片、机械拆解与 3D + AI 镜头精选。"
+                      : "完整版剪辑中，可先预览核心镜头或浏览精选案例。"}
                   </p>
                 </div>
 

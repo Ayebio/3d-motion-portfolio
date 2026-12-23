@@ -2,6 +2,8 @@
 import { ArrowLeft, ArrowRight, ExternalLink, Monitor, Calendar, Briefcase, Tv, UserCheck } from "lucide-react"
 
 import { VideoPlayer } from "@/components/video/VideoPlayer"
+import ShotBreakdown from "@/components/portfolio/ShotBreakdown.astro"
+import { breakdowns } from "@/data/breakdowns"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { getPortfolioEntries, type PortfolioProject } from "@/data/projects"
 
@@ -46,6 +48,7 @@ function splitHighlight(item: string) {
 }
 
 const parsedHighlights = (project.highlights || []).map(splitHighlight)
+const study = breakdowns[project.slug]
 ---
 
 <BaseLayout title={`${project.title} | Yang Zongye · 三维产品动态设计师`} description={project.description} image={heroImageSrc}>
@@ -63,11 +66,12 @@ const parsedHighlights = (project.highlights || []).map(splitHighlight)
 
         <div class="mb-4 flex flex-wrap items-center gap-2 sm:mb-5">
           <a
+            data-project-back
             href="/#work"
             class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md hover:bg-white/15 hover:text-white transition-all active:scale-95"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
-            返回精选案例
+            <span>返回精选案例</span>
           </a>
           <a
             href="/archive"
@@ -284,6 +288,7 @@ const parsedHighlights = (project.highlights || []).map(splitHighlight)
             </div>
           )}
         </div>
+        {study && <ShotBreakdown slug={project.slug} />}
       </div>
     </section>
 

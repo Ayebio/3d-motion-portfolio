@@ -1,55 +1,40 @@
 ---
-import { ArrowRight } from "lucide-react"
-
 import { AboutSection } from "@/components/about/AboutSection"
 import { HeroBackgroundVideo, HeroCtaActions } from "@/components/hero/HeroMediaAndCta"
 import { FadeIn } from "@/components/motion/FadeIn"
-import { FeaturedShowcaseCarousel } from "@/components/portfolio/FeaturedShowcaseCarousel"
+import { FeaturedWorks } from "@/components/portfolio/FeaturedWorks"
+import { breakdowns } from "@/data/breakdowns"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { PROFILE } from "@/data/profile"
-import { getPortfolioEntries } from "@/data/projects"
+import { featuredProjects, getPortfolioEntries } from "@/data/projects"
 
 const projects = getPortfolioEntries()
-const featuredProjects = projects.filter((project) => project.featured)
 const selectedProjects = featuredProjects.length > 0 ? featuredProjects : projects.slice(0, 9)
 ---
 
 <BaseLayout title={`${PROFILE.name} · 三维产品动态设计师 | 作品集`}>
   <section class="px-3.5 pb-6 pt-18 sm:px-6 sm:pb-10 sm:pt-20">
-    <div class="relative isolate mx-auto flex min-h-0 max-w-7xl flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-neutral-950 px-5 pb-6 pt-10 shadow-soft-lg sm:min-h-[82svh] sm:px-10 sm:pb-12 sm:pt-20">
+    <div class="relative isolate mx-auto flex min-h-[clamp(29rem,68svh,39rem)] max-w-7xl items-end overflow-hidden rounded-2xl border border-border/60 bg-neutral-950 px-5 pb-7 pt-48 shadow-soft-lg sm:px-10 sm:py-12 lg:min-h-[clamp(32rem,74svh,45rem)] lg:items-center lg:px-16">
       <HeroBackgroundVideo client:load />
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,8,8,0.48),rgba(8,8,8,0.68)_55%,rgba(8,8,8,0.92))]"></div>
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#080808_5%,rgba(8,8,8,0.88)_36%,transparent_72%)] lg:bg-[linear-gradient(90deg,#080808_16%,rgba(8,8,8,0.76)_35%,rgba(8,8,8,0.06)_72%)]"></div>
 
-      <div class="mx-auto flex flex-1 max-w-4xl flex-col items-center justify-center py-6 text-center sm:py-10">
-        <p class="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white/75 sm:mb-4 sm:text-xs sm:tracking-[0.26em]">
-          三维视频设计师 · 视频创意主导 · 广州 / 远程协作
+      <div class="w-full text-white">
+        <p class="mb-3 text-xs font-medium tracking-[0.12em] text-white/80 sm:mb-4">
+          三维产品动态设计师 · 广州 / 远程协作
         </p>
-        <h1 class="text-balance whitespace-nowrap text-[2.45rem] leading-none font-semibold tracking-tight text-white sm:whitespace-normal sm:text-7xl lg:text-8xl">
+        <h1 class="text-[clamp(2rem,9vw,3.75rem)] leading-none font-semibold tracking-tight lg:text-[clamp(3.75rem,6vw,4.75rem)]">
           {PROFILE.name}
         </h1>
-        <p class="mt-4 max-w-2xl text-sm leading-6 text-white/85 sm:mt-6 sm:text-lg sm:leading-7">
-          近 4 年出海智能硬件三维视觉主导经验，专注新品首发 PV、高精度机械解构与 3D + AI 实拍级混合工作流。
+        <p class="mt-4 max-w-[24em] text-pretty text-sm leading-6 text-white/85 sm:mt-5 sm:text-base sm:leading-7">
+          为出海智能硬件品牌制作新品发布片，用三维动画和 AI 场景讲清产品结构与工作原理。
         </p>
 
         <HeroCtaActions client:load />
       </div>
-
-      <div class="mx-auto mt-4 grid w-full max-w-6xl gap-2.5 text-white sm:mt-0 sm:grid-cols-3 sm:gap-4">
-        {[
-          ["全链路 Solo 产品 PV", "独立完成动画 / 灯光材质 / 渲染 / 后期合成"],
-          ["硬核工业结构解构", "电机与压缩机爆炸图 / 原理可视化 / 展会主视觉"],
-          ["3D + AI 实拍级工作流", "AI 拟真场景人物 + PFTrack 反求跟踪 + 3D 合成"],
-        ].map(([title, body]) => (
-          <div class="rounded-xl border border-white/15 bg-black/45 px-4 py-3.5 backdrop-blur-xl sm:p-6">
-            <p class="text-xs font-semibold text-white sm:text-sm">{title}</p>
-            <p class="mt-1 text-xs leading-5 text-white/75 sm:mt-2.5 sm:text-sm sm:leading-6">{body}</p>
-          </div>
-        ))}
-      </div>
     </div>
   </section>
 
-  <section id="work" class="py-12 sm:py-24">
+  <section id="work" class="scroll-mt-16 pb-12 pt-6 sm:pb-24 sm:pt-10">
     <div class="mx-auto max-w-6xl px-5 sm:px-6">
       <FadeIn client:visible>
         <div class="mb-5 max-w-4xl sm:mb-12">
@@ -57,25 +42,11 @@ const selectedProjects = featuredProjects.length > 0 ? featuredProjects : projec
             Selected Works / 精选作品
           </p>
           <h2 class="mt-2.5 text-balance text-[1.45rem] leading-[1.22] font-semibold tracking-tight text-foreground sm:mt-4 sm:text-5xl lg:text-6xl">
-            解构工业美学，<br />以动态视觉呈现产品价值。
+            产品发布片与动态视觉
           </h2>
-          <p class="mt-2.5 text-xs leading-5 text-muted-foreground sm:mt-5 sm:text-base sm:leading-7">
-            精选商业 3D 产品发布片、智能硬件演示与 AIGC 动态视觉代表作（点击封面直接播放）。
-          </p>
         </div>
       </FadeIn>
-    </div>
-
-    <FeaturedShowcaseCarousel client:load projects={selectedProjects} />
-
-    <div class="mt-10 flex justify-center px-5 sm:mt-14 sm:px-6">
-      <a
-        href="/archive"
-        class="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card/80 px-6 text-sm font-medium text-foreground shadow-sm backdrop-blur-xl outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98]"
-      >
-        查看更多作品 ({projects.length})
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </a>
+      <FeaturedWorks client:load projects={selectedProjects} total={projects.length} studies={Object.keys(breakdowns)} />
     </div>
   </section>
 

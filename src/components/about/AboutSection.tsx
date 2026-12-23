@@ -1,4 +1,4 @@
-import { ArrowUpRight, Briefcase, Cpu, Download, Layers, Sparkles } from "lucide-react"
+import { ArrowUpRight, Briefcase, Cpu, FileText, Layers, Sparkles } from "lucide-react"
 
 import { CORE_STRENGTHS, EXPERIENCES, PROFILE, SKILL_PIPELINES } from "@/data/profile"
 
@@ -13,10 +13,10 @@ export function AboutSection() {
               About & Pipeline / 关于我与工作流
             </p>
             <h2 className="mt-2.5 text-balance text-2xl leading-tight font-semibold tracking-tight text-foreground sm:mt-4 sm:text-5xl">
-              从工业结构解构到 3D + AI 实拍级合成
+              从机械拆解到三维场景合成
             </h2>
             <p className="mt-3 text-xs leading-6 text-muted-foreground sm:mt-4 sm:text-base sm:leading-7">
-              近 4 年出海智能硬件三维视觉经验。商业项目对接工业设计部门模型，独立完成动画、灯光材质、渲染与后期合成全流程交付。
+              我为 Fairland、iGarden 和 Aquark 制作新品发布片与展会影像。工业设计团队提供产品模型，我负责动画、灯光、材质、渲染和后期合成。
             </p>
           </div>
 
@@ -25,8 +25,8 @@ export function AboutSection() {
               href={PROFILE.resumeHref}
               className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90 active:scale-[0.98]"
             >
-              <Download className="size-3.5" aria-hidden="true" />
-              查看 / 下载简历
+              <FileText className="size-3.5" aria-hidden="true" />
+              查看在线简历
             </a>
             <a
               href="/contact"

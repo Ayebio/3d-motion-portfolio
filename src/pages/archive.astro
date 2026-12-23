@@ -33,3 +33,19 @@ const projects = getPortfolioEntries()
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // 仅在从作品库进入详情时使用后退，直达或分享的详情页保留原导航。
+  document.addEventListener("astro:before-swap", ({ from, direction, newDocument }) => {
+    if (!/^\/archive\/?$/.test(from.pathname) || direction !== "forward") return
+    const link = newDocument.querySelector<HTMLAnchorElement>("[data-project-back]")
+    if (!link) return
+    link.href = from.href
+    link.querySelector("span")!.textContent = "返回作品库"
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      history.back()
+    })
+  })
+</script>

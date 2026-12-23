@@ -130,7 +130,7 @@ const portfolioVideos: PortfolioVideo[] = [
     year: "2023",
     featured: true,
     deliverables: "1920×1080 · 30fps · 62s",
-    description: "X-Warrior 无线泳池清洁机器人商业三维影片，结合红光赛博隧道阵列登场、高速疾驰动态与真实水下焦散巡航清洁镜头。",
+    description: "从红光隧道中的高速列阵切入水下巡航，用池底流动的光斑衬托机器人的清扫轨迹。",
     highlights: [
       "超跑级阵列亮相：红光网格隧道中三机编队登场，配合发光灯带强化硬核机械辨识度",
       "水下流体与焦散：水下瓷砖巡航、气泡上浮与正面双滚刷吸口微距，还原逼真水体折射质感",
@@ -399,7 +399,7 @@ const portfolioVideos: PortfolioVideo[] = [
     featured: true,
     client: "Fairland",
     deliverables: "1920×1080 · 30fps · 30s",
-    description: "Fairland 智慧庭院中控系统视觉短片，以暗调岩石光影揭示 OLED 交互屏，再通过日夜光影流转展现全庭院设备联动。",
+    description: "从岩石暗面亮起的 OLED 屏幕切入，用庭院昼夜变化展示中控界面与设备联动。",
     highlights: [
       "雕塑光影开场：岩石肌理与高对比明暗缝隙中浮现超薄黑晶屏幕，强化高端科技质感",
       "极简 OLED 交互特写：大斜角微距呈现 24°C 温控圆环与 ORP/pH 实时数值动效",
@@ -590,7 +590,7 @@ const portfolioVideos: PortfolioVideo[] = [
     year: "2025",
     featured: true,
     deliverables: "1920×1080 · 30fps · 48s",
-    description: "AI + LiDAR 激光雷达割草机器人商业三维片，以倾斜赛道速度感开场，重点展示复杂草坪全地形覆盖与足球障碍智能识别规划。",
+    description: "用倾斜赛道表现速度，再以草坪上的足球为障碍，演示激光雷达识别和绕行过程。",
     highlights: [
       "赛道动感过渡入场：大倾角赛道弯道极速镜头转入庭院草坪，赋予割草机器人敏捷操控感",
       "全地形作业表现：低机位穿梭于光影斑驳的庭院草坪与落叶间，阐释 All-terrain solutions",
@@ -697,9 +697,9 @@ const portfolioVideos: PortfolioVideo[] = [
     featured: true,
     client: "CF",
     deliverables: "1920×1080 · 30fps · 56s",
-    description: "CF N3 无线水下机器人商业三维片，运用高空泳池 1H 投影创意排版、暗调全变频水流转场与水线贴壁清扫特写展现高效续航。",
+    description: "从泳池俯拍切入水下，用流体转场展示变频动力，以水线特写呈现刷洗动作。片中型号为 CF ZEN 20。",
     highlights: [
-      "泳池立体字创意构图：二楼阳台俯拍视角将 1H 大字融入泳池水面，直观传达 2 小时续航效率",
+      "清扫时长可视化：将旋钮上的时间刻度转化为泳池水面上的立体数字，用俯拍镜头展示清扫时长",
       "全变频暗场动力转场：微距流体冲刷过渡突出 Full-Inverter Technology 稳定动力输出",
       "水线贴壁洁净特写：水面波纹微距定格机器人沿池边水线精密刷洗，兼顾池底与池壁模式",
     ],
@@ -772,7 +772,7 @@ const portfolioVideos: PortfolioVideo[] = [
     category: "泳池热泵",
     client: "iGarden",
     deliverables: "1920×1080 · 30fps · 65s",
-    description: "2026 年 6 月 iGarden X26 智能变频泳池热泵商业发布片，融合实景庭院光影、铝合金冲孔机身外观表现、TurboSilence AI 芯片与内部热交换结构解构，以及 AI Eco Mode 实时电价交互动效。",
+    description: "从铝合金冲孔外壳深入换热结构，再用动态电价曲线展示 AI Eco Mode 的运行逻辑。",
     highlights: [
       "外观与场景质感：蓝色冲孔铝合金机身与户外泳池庭院自然融合，突出工业设计细节",
       "核心硬件解构：TurboSilence AI 芯片、双转子直流变频压缩机与 COP30 热交换管路三维可视化",
@@ -793,7 +793,7 @@ const portfolioVideos: PortfolioVideo[] = [
     client: "个人创作",
     tools: ["Seedance", "After Effects", "Premiere Pro"],
     deliverables: "1280×720 · 24fps · 14s",
-    description: "全流程 AI 生成的无人机空中爆炸组装与林间高速穿梭短片，在金属机械零件质感、光学双摄云台结构与晨雾针叶林光影之间实现电影级动态呈现。",
+    description: "用 AI 生成无人机零件在空中组装的镜头，再贴近机身跟拍，穿过晨雾中的针叶林。",
     highlights: [
       "空中爆炸组装镜头：机身外壳、无刷电机、主控 PCB 与双摄云台镜组在半空精准聚合，机械质感细腻",
       "林间低空高速穿梭：晨雾针叶林与蕨类植被间高速跟拍，配合自然动态模糊与机臂绿/橙导航灯效",
@@ -815,7 +815,7 @@ const portfolioVideos: PortfolioVideo[] = [
     client: "个人创作",
     tools: ["Seedance", "After Effects"],
     deliverables: "2546×1080 · 2.35:1 动态海报",
-    description: "2026 新春主题 AIGC 国风动态海报系列「祥瑞迎春」，以低机位超广角电影构图塑造气势磅礴的红金醒狮与舞狮群像。",
+    description: "用低机位广角构图捕捉醒狮腾跃，在日光和暖灯下呈现绒毛、刺绣与红金彩绘。",
     highlights: [
       "电影宽银幕视觉张力：2.35:1 超广角仰拍配合漫天飞舞落叶动态模糊，强化醒狮腾跃而出的冲击感",
       "国风材质与双氛围光影：精细还原狮头绒毛、刺绣纹样与红金彩绘，涵盖晴空日光与暖调灯影双版视觉",
@@ -845,7 +845,7 @@ const portfolioVideos: PortfolioVideo[] = [
     category: "暖通热泵",
     client: "iGarden",
     deliverables: "1920×1080 · 30fps · 76s",
-    description: "2026 年 10 月 iGarden 全铝合金工业设计暖通热泵商业发布片，涵盖首创多孔金属机身、1kW=7kW 内部管路能效拆解、-10°C 雪景满载制热与 Dual A+++ 全屋热水体验。",
+    description: "沿多孔金属机身进入内部管路，用透视动画解释换热原理，再切回雪景中的全屋供暖。",
     highlights: [
       "首创铝合金 ID 工艺：暗调蓝光环绕曲面搭配高精多孔金属格栅，奠定高端暖通工业美学",
       "硬核能效结构可视化：透视机箱内部压缩机与蓝光管路流向，清晰表达 1kW=7kW 高能效比",
@@ -865,7 +865,7 @@ const portfolioVideos: PortfolioVideo[] = [
     category: "泳池热泵",
     client: "Aquark / iGarden",
     deliverables: "1920×1080 · 24fps · 63s",
-    description: "2026 年 11 月 INVERPAD TURBO 系列 Mr. Wow 旗舰泳池热泵发布片，融合地中海阳光庭院氛围、电价曲线智能排程、COP 30.5 透明压缩机拆解与 36.2 dB(A) 落叶级静音意象。",
+    description: "用透明压缩机拆解展示内部结构，借庭院落叶表现运行时的安静，再用电价曲线演示智能排程。",
     highlights: [
       "地中海松弛氛围与机身质感：绯红金属倒角机身配底部冰蓝灯带，在橄榄树与阳光泳池间极具辨识度",
       "COP 30.5 透明核芯拆解：微距透视双缸压缩机与铜管换热腔，配合实景电价面积图展示 AI 智能排程加热",
@@ -885,15 +885,57 @@ const portfolioVideos: PortfolioVideo[] = [
     category: "暖通热泵",
     client: "iGarden",
     deliverables: "1920×1080 · 24fps · 76s",
-    description: "2026 年 12 月 iGarden R-290 暖通热泵 Inver X5 商业发布片，以 3D + AI 电影感居家叙事串联首创全铝合金多孔机身、冻雨除霜测试、COP 5.0 透明压缩机拆解与 -5°C 全屋恒温智控体验。",
+    description: "以雪夜归家为主线，用三维动画与 AI 场景串起冻雨除霜、压缩机拆解和室内温控。",
     highlights: [
       "首创铝合金与实景叙事：融合家庭归家、雪夜行车与 AIOT 远程控温实拍感镜头，呈现全铝合金多孔格栅 Inver X5 机身美学",
-      "冻雨除霜与核心透视：冰霜覆壳除霜特写衔接涡轮风叶与 COP 5.0 透明压缩机微距拆解，硬核演绎高能效换热结构",
+      "冻雨除霜与核心透视：从外壳除霜特写切入涡轮风叶，再通过透明压缩机的微距拆解展示换热结构",
       "冬日全屋恒温与智控：直观刻画 -5°C 100% 满载制热雪夜庭院冷暖反差，搭配 4 寸室内彩屏交互烘托温暖居家氛围",
     ],
     videoUrl: "",
     thumbnailWidth: 1920,
     thumbnailHeight: 1080,
+  },
+  {
+    id: "aigc-pool-wave",
+    rawTitle: "261223_iGarden泳池冲浪器AIGC短片",
+    displayTitle: "iGarden 泳池冲浪器",
+    year: "2026",
+    role: "AIGC Film",
+    responsibilities: "AI 视频创作",
+    category: "AIGC",
+    client: "iGarden",
+    tools: [],
+    deliverables: "1920×1080 · 25fps · 35s",
+    description: "从池边的一次触控开始，镜头跟着水流冲进泳池。彩球散开，孩子们坐着泳圈追浪，一家人的午后游戏就此开始。",
+    highlights: [
+      "开机特写：从指尖触碰控制面板切到出水口，紧接着用贴近水面的镜头跟随浪头向前推进。",
+      "彩球示流：借彩球被冲散、泳圈随浪漂移的轨迹，让观众看清水流的方向和力度。",
+      "庭院全景：从孩子们的笑脸拉回整座庭院，让池边的冲浪器和水中的一家人同框。",
+    ],
+    videoUrl: "",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
+  },
+  {
+    id: "aigc-water-park",
+    rawTitle: "261114_iGarden水娱乐AIGC视频",
+    displayTitle: "iGarden Water Park 水上乐园",
+    year: "2026",
+    role: "AIGC Film",
+    responsibilities: "AI 视频创作",
+    category: "AIGC",
+    client: "iGarden",
+    tools: [],
+    deliverables: "1920×1080 · 24fps · 52s",
+    description: "同一座庭院泳池，白天是潜水探险的起点，入夜后变成生日派对的现场。水面漂浮的灯光串起一家人玩水的不同方式。",
+    highlights: [
+      "灯光开场：从庭院夜景切到漂浮设备亮起的灯环，再沿水面倒影转入池壁灯光和涌动的水流。",
+      "水下探险：父子俩并肩跃入泳池，镜头转到水下正面，迎着两人手持推进器游来的方向拍摄。",
+      "泳池派对：用生日蜡烛的暖光衬托蓝紫色池水，最后回到池畔，以产品全家福收尾。",
+    ],
+    videoUrl: "",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
   },
 ]
 
@@ -1069,6 +1111,8 @@ const PROJECT_KEYWORDS: Record<string, [string, string]> = {
   "igarden-hvac-2610": ["多孔金属", "能效透视"],
   "mr-wow-heat-pump": ["透明核芯", "电价排程"],
   "igarden-inver-x5": ["冻雨除霜", "实景叙事"],
+  "aigc-pool-wave": ["贴水跟拍", "亲子戏水"],
+  "aigc-water-park": ["昼夜转场", "水下穿梭"],
 }
 
 function getKeywords(id: string): [string, string] {
@@ -1112,6 +1156,17 @@ export const projects: PortfolioProject[] = orderedPortfolioVideos.map(({ video,
     ],
   }
 })
+
+// 仅调整精选展示，未指定顺序的精选仍按日期排在后面。
+const featuredOrder = [
+  "work-46-igarden-inver-x5", "work-37-ghsxftokdvk", "work-42-aigc-drone",
+  "work-45-mr-wow-heat-pump", "work-31-xlh884pvwgq", "work-43-aigc-lion-dance",
+  "work-20-ggacda6-jh4", "work-41-igarden-x26", "work-05-c0d6gls0ib4",
+]
+const ranks = new Map(featuredOrder.map((slug, index) => [slug, index]))
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .sort((a, b) => (ranks.get(a.slug) ?? ranks.size) - (ranks.get(b.slug) ?? ranks.size))
 
 export function getPortfolioEntries(): PortfolioProject[] {
   return projects

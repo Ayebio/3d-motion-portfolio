@@ -35,10 +35,13 @@ export function VideoPlayer({
   const [retryKey, setRetryKey] = React.useState(0)
 
   const videoRef = React.useRef<HTMLVideoElement | null>(null)
+  const stageRef = React.useRef<HTMLDivElement>(null)
+  const startAt = React.useRef(0)
   const hasLoadedRef = React.useRef(false)
 
   // Reset state if navigating between projects with View Transitions
   React.useEffect(() => {
+    startAt.current = 0
     setMode("cover")
     setIsBuffering(false)
     setIsSlowLoading(false)
@@ -102,6 +105,7 @@ export function VideoPlayer({
       }
     }
 
+    if (startAt.current) video.currentTime = startAt.current
     tryPlay()
 
     const onWeixinReady = () => tryPlay()
@@ -110,6 +114,24 @@ export function VideoPlayer({
       document.removeEventListener("WeixinJSBridgeReady", onWeixinReady, false)
     }
   }, [mode, retryKey])
+
+  React.useEffect(() => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("#breakdown [data-start-at]")
+    function replay(event: Event) {
+      const button = event.currentTarget as HTMLButtonElement
+      startAt.current = Number(button.dataset.startAt)
+      stageRef.current?.scrollIntoView({ block: "center" })
+      if (videoRef.current) {
+        videoRef.current.currentTime = startAt.current
+        videoRef.current.play().catch(() => {})
+      } else {
+        setFallbackReason(null)
+        setMode("native")
+      }
+    }
+    buttons.forEach((button) => button.addEventListener("click", replay))
+    return () => buttons.forEach((button) => button.removeEventListener("click", replay))
+  }, [videoSrc])
 
   const handleStartPlay = () => {
     setFallbackReason(null)
@@ -160,7 +182,7 @@ export function VideoPlayer({
   const canPlayAnything = Boolean(videoSrc || bilibiliEmbedUrl)
 
   return (
-    <div className="space-y-2.5">
+    <div ref={stageRef} className="space-y-2.5">
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/80 bg-black shadow-2xl">
         {/* 1. Cover state: clean poster + custom centered play button */}
         {mode === "cover" && (

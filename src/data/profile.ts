@@ -40,12 +40,8 @@ export const PROFILE = {
     posterSrc: "/thumbnails/hero-poster.jpg",
     durationLabel: "68s",
   },
-  /**
-   * 简历配置：
-   * 如有自定义排版 PDF，直接放入 public/resume.pdf 并改为 "/resume.pdf"，
-   * 目前默认指向在线可打印 / 一键导出 PDF 的简历页 "/resume"。
-   */
   resumeHref: "/resume",
+  resumePdf: "/resume.pdf",
   footerPipeline: "Cinema 4D / Redshift / PFTrack / After Effects / DaVinci Resolve / 3D + AI Workflow",
 } as const
 
@@ -56,11 +52,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "三维视频设计师 / 视频创意主导",
     location: "广州",
     summary:
-      "主导 Fairland / iGarden / Aquark 出海智能硬件新品发布片与国际展会主视觉全链路制作，对接工业设计部门模型，独立完成动画、灯光材质、渲染与后期合成。",
+      "负责 Fairland、iGarden 和 Aquark 的海外新品发布片与国际展会影像。",
     highlights: [
-      "独立统筹并交付 10+ 款全球新品首发宣传片（泳池热泵、暖通热泵、水下机器人、割草机器人、中控系统）及 CES / IEW 等国际展会主视觉",
-      "主导多个吉尼斯世界纪录产品视觉发布片，精准可视化 COP 39 能效、40 小时续航、超静音风道与内部压缩机解构",
-      "跑通「AI 拟真场景/人物生成 + PFTrack 空间反求跟踪 + 工业产品渲染合成」工作流，制作周期缩短 40% 以上",
+      "独立交付 10+ 款热泵、机器人及中控产品的首发影片，以及 CES、IEW 等展会主视觉",
+      "为吉尼斯世界纪录相关产品制作发布片，用结构拆解与动态标注解释能效、续航和降噪原理",
+      "将 AI 场景、PFTrack 摄像机反求与三维产品合成结合，制作周期缩短 40% 以上",
     ],
   },
   {
@@ -69,10 +65,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "三维动态设计师",
     location: "佛山 · 顺德",
     summary:
-      "负责商业产品三维广告、工业结构演示与品牌动态视觉制作，夯实产品棚拍布光、材质表现与后期合成管线能力。",
+      "参与工业及消费硬件的三维广告、结构演示与品牌动态视觉制作。",
     highlights: [
-      "参与多品类工业及消费硬件三维产品宣传片制作，负责镜头动态设计、材质着色、灯光渲染与后期合成",
-      "积累完整的商业广告镜头节奏、分镜执行与多规格交付经验",
+      "根据分镜设计镜头运动，负责材质着色、灯光渲染、后期合成与多规格交付",
     ],
   },
 ]
@@ -80,27 +75,27 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const CORE_STRENGTHS: CoreStrengthItem[] = [
   {
     index: "01",
-    title: "全链路 Solo 创意与技术闭环",
-    subtitle: "End-to-End Solo Ownership",
+    title: "独立制作商业产品影片",
+    subtitle: "Product Film Production",
     description:
-      "近 4 年出海智能硬件领域全流程视频主导经验，独立统筹并交付 10+ 款全球新品首发宣传片与国际展会主视觉视频，具备极高的人效与项目推进自驱力。",
-    metric: "10+ 全球新品首发 PV",
+      "从创意分镜到成片交付，基于工业设计团队提供的模型，独立完成动画、灯光材质、渲染与合成。",
+    metric: "10+ 款新品首发影片",
   },
   {
     index: "02",
-    title: "3D + AI 实拍级混合工作流",
+    title: "AI 场景生成与三维合成",
     subtitle: "AI + PFTrack + 3D Compositing",
     description:
-      "跑通「AI 拟真场景/人物生成 + PFTrack 空间反求跟踪 + 工业产品渲染合成」工作流，彻底解决传统三维人物/生活方式塑料感强与海外高昂实拍成本痛点。",
+      "用 AI 生成人物和生活场景，通过 PFTrack 反求摄像机运动，让三维产品与背景的透视、光影保持一致。",
     metric: "制作周期缩短 40%+",
   },
   {
     index: "03",
-    title: "硬核工业视效与美学把控",
-    subtitle: "Mechanical Deconstruction & Pacing",
+    title: "工业结构与原理可视化",
+    subtitle: "Technical Visualization",
     description:
-      "精通高精度电机/压缩机机械解构爆炸图与内部原理可视化，兼具海外主流社媒的高燃叙事与视听节奏感。",
-    metric: "近 4 年硬件视效沉淀",
+      "用爆炸图拆解电机和压缩机，配合透明剖面与流体动画，展示气流路径和换热过程。",
+    metric: "近 4 年智能硬件经验",
   },
 ]
 
@@ -112,9 +107,9 @@ export const SKILL_PIPELINES: SkillPipelineItem[] = [
     items: ["Cinema 4D", "Redshift", "粒子模拟", "模型资产轻量化", "高精材质着色"],
   },
   {
-    title: "3D + AI 前沿工作流",
+    title: "3D + AI 影像制作",
     englishTitle: "Generative 3D + AI Pipeline",
-    summary: "以 AI 补齐人物实拍与概念分镜短板，实现低成本实拍级画面延展",
+    summary: "使用生成式影像预演分镜、制作人物镜头并延展场景",
     items: ["Midjourney", "视频生成模型", "Topaz", "AI 概念分镜生成", "AI 实拍级场景延展", "微表面材质重绘"],
   },
   {

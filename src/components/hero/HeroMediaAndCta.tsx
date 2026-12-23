@@ -33,7 +33,7 @@ export function HeroBackgroundVideo() {
       <img
         src={PROFILE.showreel.posterSrc}
         alt="Yang Zongye 三维产品动态作品主视觉"
-        className="absolute inset-0 -z-20 h-[60%] w-full object-cover sm:h-[80%] lg:left-[16%] lg:h-full"
+        className="absolute inset-0 -z-20 h-[60%] w-full object-cover object-[64%_center] sm:h-[80%] lg:left-[6%] lg:h-full"
         loading="eager"
       />
       <video
@@ -47,7 +47,7 @@ export function HeroBackgroundVideo() {
         onPlaying={() => setVideoReady(true)}
         {...WECHAT_INLINE_ATTRS}
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 -z-20 h-[60%] w-full object-cover transition-opacity duration-700 motion-reduce:hidden sm:h-[80%] lg:left-[16%] lg:h-full ${
+        className={`pointer-events-none absolute inset-0 -z-20 h-[60%] w-full object-cover object-[64%_center] transition-opacity duration-700 motion-reduce:hidden sm:h-[80%] lg:left-[6%] lg:h-full ${
           videoReady ? "opacity-100" : "opacity-0"
         }`}
       />

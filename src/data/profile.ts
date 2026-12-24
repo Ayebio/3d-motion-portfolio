@@ -39,7 +39,7 @@ export const PROFILE = {
     ready: true,
     src: resolveVideoUrl("/videos/showreel.mp4"),
     hlsSrc: resolveHlsUrl("/hls/showreel-v4/master.m3u8"),
-    previewLoopSrc: resolveVideoUrl("/videos/hero-loop.mp4"),
+    previewLoopSrc: resolveVideoUrl("/videos/hero-loop.mp4?v=2"),
     posterSrc: "/thumbnails/hero-poster.jpg",
     durationLabel: "68s",
   },

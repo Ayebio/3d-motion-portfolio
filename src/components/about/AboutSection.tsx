@@ -32,7 +32,7 @@ export function AboutSection() {
               href="/contact"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/85 px-5 text-xs font-medium text-foreground hover:bg-secondary active:scale-[0.98]"
             >
-              面试邀约 / 合作联系
+              岗位沟通 / 面试邀约
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>

@@ -12,8 +12,8 @@ interface Props {
 }
 
 const {
-  title = `${PROFILE.name} · 三维产品动态设计师 | 作品集`,
-  description = `${PROFILE.name}（三维视频设计师 / 视频创意主导）商业作品集：近 4 年出海智能硬件 3D 产品发布片、工业机械解构与 3D + AI 实拍级混合工作流。`,
+  title = `${PROFILE.name} · ${PROFILE.title} | 作品集`,
+  description = `${PROFILE.name}，${PROFILE.title} · ${PROFILE.location}。作品涵盖智能硬件发布片、国际展会主视觉与商业 AIGC 短片。`,
   image = PROFILE.showreel.posterSrc,
 } = Astro.props
 
@@ -34,7 +34,7 @@ const currentPath = Astro.url.pathname
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
-    <meta property="og:site_name" content={`${PROFILE.name} · 三维产品动态设计师`} />
+    <meta property="og:site_name" content={`${PROFILE.name} · ${PROFILE.title}`} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />

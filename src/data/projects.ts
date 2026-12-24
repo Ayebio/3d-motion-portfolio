@@ -551,8 +551,9 @@ const portfolioVideos: PortfolioVideo[] = [
   {
     id: "f18Cvt1J70k",
     rawTitle: "250424_IEW合集-01",
-    displayTitle: "IEW 作品合集 01",
+    displayTitle: "IEW 超宽屏作品合集",
     year: "2025",
+    featured: true,
     deliverables: "1920×754 · 30fps · 62s",
     description: "超宽画幅定制的 IEW 展会能源管理合集片，以动感字体转场串联智能割草、家庭储能与泳池温控，适配展会巨幕视觉播放。",
     highlights: [
@@ -840,7 +841,6 @@ const portfolioVideos: PortfolioVideo[] = [
     rawTitle: "261021_iGarden暖通热泵",
     displayTitle: "iGarden 暖通热泵",
     year: "2026",
-    featured: true,
     role: "Product PV",
     category: "暖通热泵",
     client: "iGarden",
@@ -900,6 +900,7 @@ const portfolioVideos: PortfolioVideo[] = [
     rawTitle: "261223_iGarden泳池冲浪器AIGC短片",
     displayTitle: "iGarden 泳池冲浪器",
     year: "2026",
+    featured: true,
     role: "AIGC Film",
     responsibilities: "AI 视频创作",
     category: "AIGC",
@@ -921,6 +922,7 @@ const portfolioVideos: PortfolioVideo[] = [
     rawTitle: "261114_iGarden水娱乐AIGC视频",
     displayTitle: "iGarden Water Park 水上乐园",
     year: "2026",
+    featured: true,
     role: "AIGC Film",
     responsibilities: "AI 视频创作",
     category: "AIGC",
@@ -1159,9 +1161,10 @@ export const projects: PortfolioProject[] = orderedPortfolioVideos.map(({ video,
 
 // 仅调整精选展示，未指定顺序的精选仍按日期排在后面。
 const featuredOrder = [
-  "work-46-igarden-inver-x5", "work-37-ghsxftokdvk", "work-42-aigc-drone",
+  "work-46-igarden-inver-x5", "work-41-igarden-x26", "work-48-aigc-water-park",
+  "work-37-ghsxftokdvk", "work-47-aigc-pool-wave", "work-29-f18cvt1j70k", "work-42-aigc-drone",
   "work-45-mr-wow-heat-pump", "work-31-xlh884pvwgq", "work-43-aigc-lion-dance",
-  "work-20-ggacda6-jh4", "work-41-igarden-x26", "work-05-c0d6gls0ib4",
+  "work-20-ggacda6-jh4", "work-05-c0d6gls0ib4",
 ]
 const ranks = new Map(featuredOrder.map((slug, index) => [slug, index]))
 export const featuredProjects = projects

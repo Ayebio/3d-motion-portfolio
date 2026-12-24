@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Check, Copy, Mail, MessageSquare, MapPin, Clock } from "lucide-react"
+import { PROFILE } from "@/data/profile"
 
 const WECHAT_ID = "yzy18476923155"
 const EMAIL = "2872594253@qq.com"
@@ -16,16 +17,14 @@ export function ContactInfo() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
-          Yang Zongye · 三维产品动态设计师
+        <p className="text-balance text-xs font-medium tracking-wide text-muted-foreground sm:tracking-[0.12em]">
+          {PROFILE.title} · {PROFILE.location}
         </p>
         <h1 className="mt-3 text-balance text-[1.75rem] font-bold tracking-tight text-foreground sm:mt-4 sm:text-5xl leading-[1.2] sm:leading-[1.15]">
-          期待新的工作机会，
-          <br />
-          也欢迎商业项目合作。
+          期待新的工作机会
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base">
-          目前正在寻找三维产品动态设计全职或远程岗位，欢迎 HR 与设计团队随时联系交流、邀约面试；同时也承接商业 3D 产品 TVC、发布会主视觉、官网首屏视频及硬件结构/界面演示项目。
+          我是杨宗烨，正在寻找产品视觉导演、三维与 AI 动态设计方向的全职机会。欢迎招聘负责人和设计团队通过微信或邮件联系我，交流岗位需求或安排面试。
         </p>
       </div>
 
@@ -100,8 +99,8 @@ export function ContactInfo() {
         <div className="flex items-start gap-2">
           <MapPin className="size-4 shrink-0 text-primary" />
           <div>
-            <p className="font-medium text-foreground">所在城市 / 期望方式</p>
-            <p className="mt-0.5">广州 / 支持远程与异地沟通</p>
+            <p className="font-medium text-foreground">意向城市</p>
+            <p className="mt-0.5">广州 / 深圳 / 东莞</p>
           </div>
         </div>
         <div className="flex items-start gap-2">

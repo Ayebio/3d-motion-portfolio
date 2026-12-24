@@ -160,7 +160,7 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
                   : "bg-primary text-primary-foreground hover:opacity-85"
               )}
             >
-              联系合作
+              联系我
               <ArrowUpRight className="size-3" />
             </a>
           </div>

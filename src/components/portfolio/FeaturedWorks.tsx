@@ -90,6 +90,9 @@ export function FeaturedWorks({ projects, total, studies }: FeaturedWorksProps) 
                 </a>
               </h3>
               <p className={lead ? "mt-3 text-sm leading-6 text-muted-foreground" : "mt-1 text-[11px] leading-5 text-muted-foreground sm:text-sm"}>
+                {!lead && project.category === "AIGC" && project.client === "iGarden" && (
+                  <span className="mr-1.5 inline-block font-medium text-foreground">商业 AIGC</span>
+                )}
                 {lead ? project.description : project.keywords.join(" · ")}
               </p>
               {study && (

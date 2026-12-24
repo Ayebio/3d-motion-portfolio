@@ -3,9 +3,14 @@ import { ArrowLeft, Download, Mail, MapPin, MessageSquare, Printer } from "lucid
 
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { CORE_STRENGTHS, EXPERIENCES, PROFILE, SKILL_PIPELINES } from "@/data/profile"
-import { featuredProjects, getPortfolioEntries } from "@/data/projects"
+import { getPortfolioEntries, getProjectBySlug } from "@/data/projects"
 
 const projects = getPortfolioEntries()
+// 与下载版简历保持一致，独立于首页精选顺序。
+const resumeProjects = [
+  "work-46-igarden-inver-x5", "work-23-h3qqhwwcsss", "work-48-aigc-water-park",
+  "work-37-ghsxftokdvk", "work-47-aigc-pool-wave", "work-29-f18cvt1j70k",
+].map(getProjectBySlug).filter((project) => project !== undefined)
 ---
 
 <BaseLayout
@@ -148,7 +153,7 @@ const projects = getPortfolioEntries()
             代表作品摘要 · Selected Works（共收录 {projects.length} 部）
           </h2>
           <div class="mt-3.5 grid gap-2.5 sm:grid-cols-2">
-            {featuredProjects.slice(0, 6).map((project) => (
+            {resumeProjects.map((project) => (
               <a
                 href={`/projects/${project.slug}`}
                 class="block rounded-xl border border-border/70 bg-secondary/25 p-3.5 hover:border-foreground/30 transition print:border-neutral-200 print:bg-white"

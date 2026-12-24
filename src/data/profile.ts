@@ -24,8 +24,8 @@ export interface SkillPipelineItem {
 
 export const PROFILE = {
   name: "Yang Zongye",
-  title: "三维产品动态设计师 / 视频创意主导",
-  location: "广州 / 支持远程与异地协作",
+  title: "产品视觉导演 / 三维与 AI 动态设计",
+  location: "广深莞",
   wechat: "yzy18476923155",
   email: "2872594253@qq.com",
   xiaohongshuId: "1423352552",
@@ -110,7 +110,7 @@ export const SKILL_PIPELINES: SkillPipelineItem[] = [
     title: "3D + AI 影像制作",
     englishTitle: "Generative 3D + AI Pipeline",
     summary: "使用生成式影像预演分镜、制作人物镜头并延展场景",
-    items: ["Midjourney", "视频生成模型", "Topaz", "AI 概念分镜生成", "AI 实拍级场景延展", "微表面材质重绘"],
+    items: ["Midjourney", "Seedance / Kling / HappyWan", "Topaz", "AI 概念分镜生成", "AI 实拍级场景延展", "微表面材质重绘"],
   },
   {
     title: "镜头反求与影视后期",

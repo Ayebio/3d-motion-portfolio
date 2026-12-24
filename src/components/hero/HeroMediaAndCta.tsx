@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ArrowDownRight, Download, Play, Sparkles, X } from "lucide-react"
 
 import { PROFILE } from "@/data/profile"
+import { attachVideoSource } from "@/lib/hls"
 
 const WECHAT_INLINE_ATTRS = {
   "webkit-playsinline": "true",
@@ -57,8 +58,10 @@ export function HeroBackgroundVideo() {
 
 export function HeroCtaActions() {
   const [showreelOpen, setShowreelOpen] = React.useState(false)
+  const showreelVideoRef = React.useRef<HTMLVideoElement>(null)
   const { showreel, resumePdf } = PROFILE
   const activeVideoSrc = showreel.ready ? showreel.src : showreel.previewLoopSrc
+  const activeHlsSrc = showreel.ready ? showreel.hlsSrc : undefined
 
   React.useEffect(() => {
     if (!showreelOpen) return
@@ -68,6 +71,29 @@ export function HeroCtaActions() {
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [showreelOpen])
+
+  React.useEffect(() => {
+    if (!showreelOpen) return
+    const video = showreelVideoRef.current
+    if (!video) return
+
+    const cleanup = attachVideoSource(video, {
+      hlsSrc: activeHlsSrc,
+      mp4Src: activeVideoSrc,
+      autoPlay: true,
+      mutedFallbackOnAutoplayBlock: true,
+    })
+
+    const onWeixinReady = () => {
+      video.play().catch(() => {})
+    }
+    document.addEventListener("WeixinJSBridgeReady", onWeixinReady, false)
+
+    return () => {
+      document.removeEventListener("WeixinJSBridgeReady", onWeixinReady, false)
+      cleanup()
+    }
+  }, [showreelOpen, activeHlsSrc, activeVideoSrc])
 
   return (
     <>
@@ -149,7 +175,7 @@ export function HeroCtaActions() {
 
               <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
                 <video
-                  src={activeVideoSrc}
+                  ref={showreelVideoRef}
                   poster={showreel.posterSrc}
                   controls
                   autoPlay

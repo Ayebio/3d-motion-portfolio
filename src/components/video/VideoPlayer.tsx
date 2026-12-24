@@ -1,11 +1,13 @@
 import * as React from "react"
 import { AlertCircle, ExternalLink, Loader2, Play, RotateCcw, Tv } from "lucide-react"
 
+import { attachVideoSource } from "@/lib/hls"
 import { getBilibiliEmbedUrl } from "@/lib/video"
 
 interface VideoPlayerProps {
   title: string
   videoSrc?: string
+  hlsSrc?: string
   posterUrl: string
   bilibiliUrl?: string
   youtubeUrl?: string
@@ -19,6 +21,7 @@ const SLOW_HINT_MS = 3500
 export function VideoPlayer({
   title,
   videoSrc,
+  hlsSrc,
   posterUrl,
   bilibiliUrl,
   youtubeUrl,
@@ -47,7 +50,7 @@ export function VideoPlayer({
     setIsSlowLoading(false)
     setFallbackReason(null)
     hasLoadedRef.current = false
-  }, [videoSrc, bilibiliUrl])
+  }, [videoSrc, hlsSrc, bilibiliUrl])
 
   const triggerFallbackOrError = React.useCallback(
     (reason: string) => {
@@ -90,30 +93,32 @@ export function VideoPlayer({
     }
   }, [mode, retryKey, triggerFallbackOrError])
 
-  // Attempt playback when native <video> mounts (compatible with WeChat WeixinJSBridgeReady)
+  // Attempt playback when native <video> mounts (supports HLS + MP4 fallback & WeChat WeixinJSBridgeReady)
   React.useEffect(() => {
     if (mode !== "native") return
     const video = videoRef.current
     if (!video) return
 
-    const tryPlay = () => {
+    const cleanup = attachVideoSource(video, {
+      hlsSrc,
+      mp4Src: videoSrc,
+      startTime: startAt.current,
+      autoPlay: true,
+      onFatalError: () => triggerFallbackOrError("直连视频加载失败"),
+    })
+
+    const onWeixinReady = () => {
       const playPromise = video.play()
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Autoplay blocked by mobile browser policy — keep native controls visible so user can tap play
-        })
+        playPromise.catch(() => {})
       }
     }
-
-    if (startAt.current) video.currentTime = startAt.current
-    tryPlay()
-
-    const onWeixinReady = () => tryPlay()
     document.addEventListener("WeixinJSBridgeReady", onWeixinReady, false)
     return () => {
       document.removeEventListener("WeixinJSBridgeReady", onWeixinReady, false)
+      cleanup()
     }
-  }, [mode, retryKey])
+  }, [mode, retryKey, hlsSrc, videoSrc, triggerFallbackOrError])
 
   React.useEffect(() => {
     const buttons = document.querySelectorAll<HTMLButtonElement>("#breakdown [data-start-at]")
@@ -131,11 +136,11 @@ export function VideoPlayer({
     }
     buttons.forEach((button) => button.addEventListener("click", replay))
     return () => buttons.forEach((button) => button.removeEventListener("click", replay))
-  }, [videoSrc])
+  }, [videoSrc, hlsSrc])
 
   const handleStartPlay = () => {
     setFallbackReason(null)
-    if (videoSrc) {
+    if (hlsSrc || videoSrc) {
       setMode("native")
       setRetryKey((k) => k + 1)
     } else if (bilibiliEmbedUrl) {
@@ -146,7 +151,7 @@ export function VideoPlayer({
   }
 
   const handleRetryNative = () => {
-    if (!videoSrc) return
+    if (!hlsSrc && !videoSrc) return
     setFallbackReason(null)
     setMode("native")
     setRetryKey((k) => k + 1)
@@ -179,7 +184,7 @@ export function VideoPlayer({
     "x-webkit-airplay": "allow",
   } as Record<string, string>
 
-  const canPlayAnything = Boolean(videoSrc || bilibiliEmbedUrl)
+  const canPlayAnything = Boolean(hlsSrc || videoSrc || bilibiliEmbedUrl)
 
   return (
     <div ref={stageRef} className="space-y-2.5">
@@ -215,13 +220,12 @@ export function VideoPlayer({
           </div>
         )}
 
-        {/* 2. Native HTML5 video state */}
-        {mode === "native" && videoSrc && (
+        {/* 2. Native HTML5 video state (HLS + MP4 fallback) */}
+        {mode === "native" && (hlsSrc || videoSrc) && (
           <div className="relative h-full w-full bg-black">
             <video
               key={retryKey}
               ref={videoRef}
-              src={videoSrc}
               poster={posterUrl}
               controls
               autoPlay
@@ -233,7 +237,6 @@ export function VideoPlayer({
               onCanPlay={handleVideoReady}
               onPlaying={handleVideoReady}
               onWaiting={() => setIsBuffering(true)}
-              onError={handleVideoError}
               className="h-full w-full bg-black object-contain"
               {...mobileVideoAttrs}
             >
@@ -293,7 +296,7 @@ export function VideoPlayer({
                 </p>
               </div>
               <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
-                {videoSrc && (
+                {(hlsSrc || videoSrc) && (
                   <button
                     type="button"
                     onClick={handleRetryNative}
@@ -341,7 +344,7 @@ export function VideoPlayer({
               : "当前正在使用 Bilibili 备用线路播放"}
           </span>
           <div className="flex flex-wrap items-center gap-2">
-            {videoSrc && (
+            {(hlsSrc || videoSrc) && (
               <button
                 type="button"
                 onClick={handleRetryNative}

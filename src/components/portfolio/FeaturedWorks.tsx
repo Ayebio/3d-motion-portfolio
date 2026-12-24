@@ -2,6 +2,7 @@ import * as React from "react"
 import { ArrowUpRight, Images, Play, X } from "lucide-react"
 
 import type { PortfolioProject } from "@/data/projects"
+import { attachVideoSource } from "@/lib/hls"
 
 interface FeaturedWorksProps {
   projects: PortfolioProject[]
@@ -17,40 +18,46 @@ function imageUrl(project: PortfolioProject, index = 0) {
 export function FeaturedWorks({ projects, total, studies }: FeaturedWorksProps) {
   const dialog = React.useRef<HTMLDialogElement>(null)
   const player = React.useRef<HTMLVideoElement>(null)
+  const cleanupPlayer = React.useRef<(() => void) | null>(null)
   const [active, setActive] = React.useState<PortfolioProject | null>(null)
   const [poster, setPoster] = React.useState(0)
 
   React.useEffect(() => {
-    if (!active?.videoSrc) return
+    return () => {
+      cleanupPlayer.current?.()
+      cleanupPlayer.current = null
+    }
+  }, [])
+
+  React.useEffect(() => {
+    if (!active?.videoSrc && !active?.hlsSrc) return
     const resume = () => player.current?.play().catch(() => {})
     document.addEventListener("WeixinJSBridgeReady", resume)
     return () => document.removeEventListener("WeixinJSBridgeReady", resume)
   }, [active])
 
   function open(project: PortfolioProject) {
+    cleanupPlayer.current?.()
+    cleanupPlayer.current = null
     setActive(project)
     setPoster(0)
     dialog.current?.showModal()
     const video = player.current
-    if (!video || !project.videoSrc) return
+    if (!video || (!project.hlsSrc && !project.videoSrc)) return
 
     // Keep play() in the tap handler for iOS and WeChat.
-    video.src = project.videoSrc
     video.muted = false
-    video.play().catch(() => {
-      if (!dialog.current?.open || video.getAttribute("src") !== project.videoSrc) return
-      video.muted = true
-      video.play().catch(() => {})
+    cleanupPlayer.current = attachVideoSource(video, {
+      hlsSrc: project.hlsSrc,
+      mp4Src: project.videoSrc,
+      autoPlay: true,
+      mutedFallbackOnAutoplayBlock: true,
     })
   }
 
   function close() {
-    const video = player.current
-    if (video?.hasAttribute("src")) {
-      video.pause()
-      video.removeAttribute("src")
-      video.load()
-    }
+    cleanupPlayer.current?.()
+    cleanupPlayer.current = null
     setActive(null)
   }
 

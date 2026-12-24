@@ -1,3 +1,5 @@
+import { resolveHlsUrl, resolveVideoUrl } from "@/lib/media"
+
 export interface ExperienceItem {
   period: string
   company: string
@@ -35,8 +37,9 @@ export const PROFILE = {
    */
   showreel: {
     ready: true,
-    src: "/videos/showreel.mp4",
-    previewLoopSrc: "/videos/hero-loop.mp4",
+    src: resolveVideoUrl("/videos/showreel.mp4"),
+    hlsSrc: resolveHlsUrl("/hls/showreel-v4/master.m3u8"),
+    previewLoopSrc: resolveVideoUrl("/videos/hero-loop.mp4"),
     posterSrc: "/thumbnails/hero-poster.jpg",
     durationLabel: "68s",
   },

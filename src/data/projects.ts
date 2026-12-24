@@ -1,3 +1,5 @@
+import { resolveHlsUrl, resolveVideoUrl } from "@/lib/media"
+
 export const PROJECT_CATEGORIES = ["全部", "泳池热泵", "暖通热泵", "水下机器人", "割草机器人", "中控与品牌", "AIGC", "其他设备"] as const
 
 export interface PortfolioImage {
@@ -23,6 +25,7 @@ export interface PortfolioProject {
   bilibiliUrl?: string
   xiaohongshuUrl?: string
   videoSrc?: string
+  hlsSrc?: string
   description: string
   highlights?: string[]
   keywords: [string, string]
@@ -48,6 +51,7 @@ interface PortfolioVideo {
   bilibiliUrl?: string
   xiaohongshuUrl?: string
   hasVideo?: boolean
+  hlsPath?: string
   extraImages?: PortfolioImage[]
   thumbnailWidth: number
   thumbnailHeight: number
@@ -1142,7 +1146,8 @@ export const projects: PortfolioProject[] = orderedPortfolioVideos.map(({ video,
     videoUrl: video.videoUrl,
     bilibiliUrl: video.bilibiliUrl,
     xiaohongshuUrl: video.xiaohongshuUrl,
-    videoSrc: video.hasVideo === false ? undefined : `/videos/work-${String(originalIndex + 1).padStart(2, "0")}.mp4`,
+    videoSrc: video.hasVideo === false ? undefined : resolveVideoUrl(`/videos/work-${String(originalIndex + 1).padStart(2, "0")}.mp4`),
+    hlsSrc: video.hasVideo === false ? undefined : resolveHlsUrl(video.hlsPath),
     description: video.description,
     highlights: video.highlights,
     keywords: getKeywords(video.id),

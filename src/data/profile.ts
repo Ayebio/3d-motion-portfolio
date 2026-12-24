@@ -26,7 +26,7 @@ export interface SkillPipelineItem {
 
 export const PROFILE = {
   name: "Yang Zongye",
-  title: "产品视觉导演 / 三维与 AI 动态设计",
+  title: "资深三维动态设计师｜智能硬件 · 产品视觉 · 3D + AI",
   location: "广深莞",
   wechat: "yzy18476923155",
   email: "2872594253@qq.com",

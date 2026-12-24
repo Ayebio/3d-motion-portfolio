@@ -18,13 +18,13 @@ export function ContactInfo() {
     <div className="space-y-8">
       <div>
         <p className="text-balance text-xs font-medium tracking-wide text-muted-foreground sm:tracking-[0.12em]">
-          {PROFILE.title} · {PROFILE.location}
+          {PROFILE.title}
         </p>
         <h1 className="mt-3 text-balance text-[1.75rem] font-bold tracking-tight text-foreground sm:mt-4 sm:text-5xl leading-[1.2] sm:leading-[1.15]">
           期待新的工作机会
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base">
-          我是杨宗烨，正在寻找产品视觉导演、三维与 AI 动态设计方向的全职机会。欢迎招聘负责人和设计团队通过微信或邮件联系我，交流岗位需求或安排面试。
+          我是杨宗烨，正在寻找资深三维动态设计、产品视觉与 3D + AI 方向的全职机会。欢迎招聘负责人和设计团队通过微信或邮件联系我，交流岗位需求或安排面试。
         </p>
       </div>
 

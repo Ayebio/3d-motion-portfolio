@@ -26,7 +26,7 @@ const currentPath = Astro.url.pathname
     <meta charset="UTF-8" />
     <meta name="referrer" content="no-referrer" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Open Graph / Social Sharing -->
@@ -64,7 +64,7 @@ const currentPath = Astro.url.pathname
     <main class="view-soft min-h-dvh">
       <slot />
     </main>
-    <footer class="border-t border-border/60 px-6 pb-24 pt-10 text-center text-xs text-muted-foreground space-y-2 sm:py-12">
+    <footer class="border-t border-border/60 px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-10 text-center text-xs text-muted-foreground space-y-2 sm:py-12">
       <p class="font-medium text-foreground">{PROFILE.name} · {PROFILE.title}</p>
       <p>{PROFILE.location} · {PROFILE.footerPipeline}</p>
       <p class="text-[11px] text-muted-foreground/75">© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>

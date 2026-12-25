@@ -13,19 +13,19 @@ const selectedProjects = featuredProjects.length > 0 ? featuredProjects : projec
 ---
 
 <BaseLayout>
-  <section class="px-3.5 pb-6 pt-18 sm:px-6 sm:pb-10 sm:pt-20">
-    <div class="relative isolate mx-auto flex min-h-[clamp(29rem,68svh,39rem)] max-w-7xl items-end overflow-hidden rounded-2xl border border-border/60 bg-neutral-950 px-5 pb-7 pt-48 shadow-soft-lg sm:px-10 sm:py-12 lg:min-h-[clamp(32rem,74svh,45rem)] lg:items-center lg:px-16">
+  <section class="px-3.5 pb-6 pt-[calc(4.5rem+env(safe-area-inset-top))] sm:px-6 sm:pb-10 sm:pt-20">
+    <div class="relative isolate mx-auto flex max-w-7xl flex-col overflow-hidden rounded-2xl border border-border/60 bg-neutral-950 shadow-soft-lg md:min-h-[clamp(27rem,54svh,35rem)] md:flex-row md:items-center lg:min-h-[clamp(32rem,74svh,45rem)]">
       <HeroBackgroundVideo client:load />
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#080808_5%,rgba(8,8,8,0.88)_36%,transparent_72%)] lg:bg-[linear-gradient(90deg,#080808_16%,rgba(8,8,8,0.76)_35%,rgba(8,8,8,0.06)_72%)]"></div>
+      <div class="pointer-events-none absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,#080808_14%,rgba(8,8,8,0.82)_42%,rgba(8,8,8,0.16)_78%)] md:block lg:bg-[linear-gradient(90deg,#080808_16%,rgba(8,8,8,0.76)_35%,rgba(8,8,8,0.06)_72%)]"></div>
 
-      <div class="w-full text-white">
-        <p class="mb-3 text-balance text-xs font-medium tracking-wide text-white/80 sm:mb-4 sm:tracking-[0.12em]">
+      <div class="relative z-10 -mt-5 w-full px-5 pb-6 pt-1 text-white sm:-mt-6 sm:px-8 sm:pb-8 md:mt-0 md:max-w-xl md:px-10 md:py-12 lg:max-w-2xl lg:px-16">
+        <p class="mb-2.5 text-balance text-xs leading-5 font-medium tracking-wide text-white/80 sm:mb-3.5 md:mb-4 md:tracking-[0.12em]">
           {PROFILE.title}
         </p>
-        <h1 class="text-[clamp(2rem,9vw,3.75rem)] leading-none font-semibold tracking-tight lg:text-[clamp(3.75rem,6vw,4.75rem)]">
+        <h1 class="text-[clamp(2rem,8.5vw,3rem)] leading-none font-semibold tracking-tight md:text-[clamp(2.85rem,5.2vw,3.75rem)] lg:text-[clamp(3.75rem,6vw,4.75rem)]">
           {PROFILE.name}
         </h1>
-        <p class="mt-4 max-w-[24em] text-pretty text-sm leading-6 text-white/85 sm:mt-5 sm:text-base sm:leading-7">
+        <p class="mt-3.5 max-w-[24em] text-pretty text-sm leading-6 text-white/85 sm:mt-4 sm:text-[15px] sm:leading-7 md:mt-5 md:text-base">
           为出海智能硬件品牌制作新品发布片，用三维动画和 AI 场景讲清产品结构与工作原理。
         </p>
 
@@ -35,7 +35,7 @@ const selectedProjects = featuredProjects.length > 0 ? featuredProjects : projec
   </section>
 
   <section id="work" class="scroll-mt-16 pb-12 pt-6 sm:pb-24 sm:pt-10">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <FadeIn client:visible>
         <div class="mb-5 max-w-4xl sm:mb-12">
           <p class="text-[11px] font-medium uppercase tracking-[0.26em] text-muted-foreground sm:text-xs sm:tracking-[0.28em]">

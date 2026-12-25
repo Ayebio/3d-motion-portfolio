@@ -41,6 +41,7 @@ export function FeaturedWorks({ projects, total, studies }: FeaturedWorksProps) 
     cleanupPlayer.current = null
     setActive(project)
     setPoster(0)
+    window.dispatchEvent(new CustomEvent("portfolio:video-modal-toggle", { detail: { open: true } }))
     dialog.current?.showModal()
     const video = player.current
     if (!video || (!project.hlsSrc && !project.videoSrc)) return
@@ -59,6 +60,7 @@ export function FeaturedWorks({ projects, total, studies }: FeaturedWorksProps) 
     cleanupPlayer.current?.()
     cleanupPlayer.current = null
     setActive(null)
+    window.dispatchEvent(new CustomEvent("portfolio:video-modal-toggle", { detail: { open: false } }))
   }
 
   return (
@@ -69,13 +71,13 @@ export function FeaturedWorks({ projects, total, studies }: FeaturedWorksProps) 
         const href = `/projects/${project.slug}`
         const Icon = project.videoSrc ? Play : Images
         return (
-          <article key={project.slug} className={lead ? "col-span-2 overflow-hidden rounded-2xl border border-border bg-card lg:grid lg:grid-cols-[2fr_1fr]" : "min-w-0"}>
+          <article key={project.slug} className={lead ? "col-span-2 overflow-hidden rounded-2xl border border-border bg-card md:grid md:grid-cols-[1.45fr_1fr] lg:grid-cols-[2fr_1fr]" : "min-w-0"}>
             <button
               type="button"
               aria-label={`${project.videoSrc ? "播放" : "查看大图"} ${project.title}`}
               aria-haspopup="dialog"
               onClick={() => open(project)}
-              className={`group relative block w-full cursor-pointer overflow-hidden bg-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${lead ? "aspect-video lg:h-full lg:min-h-84" : "aspect-video rounded-xl sm:rounded-2xl"}`}
+              className={`group relative block w-full cursor-pointer overflow-hidden bg-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${lead ? "aspect-video md:h-full md:min-h-64 lg:min-h-84" : "aspect-video rounded-xl sm:rounded-2xl"}`}
             >
               <img
                 src={imageUrl(project)}
@@ -88,10 +90,10 @@ export function FeaturedWorks({ projects, total, studies }: FeaturedWorksProps) 
                 {project.videoSrc ? project.deliverables?.split(" · ").at(-1) : `${project.images.length} 张`}
               </span>
             </button>
-            <div className={lead ? "flex flex-col justify-center p-5 sm:p-8" : "pt-3 sm:pt-4"}>
-              {lead && <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">{project.role} / {project.dateLabel}</p>}
+            <div className={lead ? "flex flex-col justify-center p-5 md:p-6 lg:p-8" : "pt-3 sm:pt-4"}>
+              {lead && <p className="mb-2.5 font-mono text-xs uppercase tracking-widest text-muted-foreground lg:mb-3">{project.role} / {project.dateLabel}</p>}
               <h3>
-                <a href={href} className={`flex items-start justify-between gap-1 font-semibold tracking-tight hover:underline underline-offset-4 ${lead ? "text-xl sm:text-3xl" : "text-sm sm:text-xl"}`}>
+                <a href={href} className={`flex items-start justify-between gap-1 font-semibold tracking-tight hover:underline underline-offset-4 ${lead ? "text-xl md:text-2xl lg:text-3xl" : "text-sm leading-snug sm:text-xl"}`}>
                   <span className={lead ? "break-keep" : "text-pretty"}>{project.title}</span>
                   <ArrowUpRight className="mt-0.5 size-4 shrink-0 sm:size-5" />
                 </a>
@@ -126,7 +128,7 @@ export function FeaturedWorks({ projects, total, studies }: FeaturedWorksProps) 
         aria-label={active?.title}
         onClose={close}
         onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }}
-        className="fixed inset-0 m-auto w-[94vw] max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-neutral-950 text-white backdrop:bg-black/85 backdrop:backdrop-blur-md"
+        className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-5xl overflow-y-auto rounded-2xl border border-white/15 bg-neutral-950 text-white backdrop:bg-black/85 backdrop:backdrop-blur-md"
       >
         <div className="flex items-center justify-between gap-2 p-3 sm:px-5">
           <h3 className="truncate text-sm font-medium">{active?.title}</h3>

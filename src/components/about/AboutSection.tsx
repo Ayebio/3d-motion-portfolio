@@ -5,7 +5,7 @@ import { CORE_STRENGTHS, EXPERIENCES, PROFILE, SKILL_PIPELINES } from "@/data/pr
 export function AboutSection() {
   return (
     <section id="about" className="border-t border-border/60 py-14 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
@@ -39,18 +39,18 @@ export function AboutSection() {
         </div>
 
         {/* Core Strengths (3 pillars) */}
-        <div className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-3 sm:gap-5">
+        <div className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-3 md:gap-3.5 lg:gap-5">
           {CORE_STRENGTHS.map((item) => (
             <div
               key={item.index}
-              className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card/85 p-5 sm:p-6 shadow-sm backdrop-blur-xl"
+              className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card/85 p-5 md:p-4 lg:p-6 shadow-sm backdrop-blur-xl"
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-muted-foreground">
                     {item.index}
                   </span>
-                  <span className="rounded-full border border-border/80 bg-secondary/80 px-2.5 py-0.5 text-[11px] font-medium text-foreground">
+                  <span className="whitespace-nowrap rounded-full border border-border/80 bg-secondary/80 px-2.5 py-0.5 text-[11px] font-medium text-foreground">
                     {item.metric}
                   </span>
                 </div>

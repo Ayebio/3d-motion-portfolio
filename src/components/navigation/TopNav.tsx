@@ -105,8 +105,8 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3.5 pt-3 sm:px-4">
-        <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-border/80 bg-background/85 px-3 backdrop-blur-2xl dark:bg-black/65 shadow-sm sm:rounded-2xl">
+      <header className="fixed inset-x-0 top-0 z-50 px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4">
+        <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-border/80 bg-background/85 px-3 backdrop-blur-2xl dark:bg-black/65 shadow-sm sm:rounded-2xl sm:px-4">
           <a
             href="/"
             className="flex items-center gap-2 rounded-full px-2 py-1.5 text-sm font-semibold tracking-tight text-foreground outline-none hover:opacity-75 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 sm:rounded-lg sm:py-2"
@@ -114,11 +114,11 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
           >
             <span className="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>Yang Zongye</span>
-            <span className="hidden sm:inline text-xs font-normal text-muted-foreground">· 3D Motion</span>
+            <span className="hidden md:inline text-xs font-normal text-muted-foreground">· 3D Motion</span>
           </a>
 
           {/* Desktop Nav Items */}
-          <div className="hidden items-center gap-6 sm:flex">
+          <div className="hidden items-center gap-4 sm:flex md:gap-6">
             {desktopNavItems.map((item) => {
               const isActive = getIsActive(item.href)
 

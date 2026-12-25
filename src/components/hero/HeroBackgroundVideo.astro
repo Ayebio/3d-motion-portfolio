@@ -1,0 +1,259 @@
+---
+import { PROFILE } from "@/data/profile"
+
+const videoSrc = PROFILE.showreel.previewLoopSrc
+const fallbackVideoSrc = "/videos/hero-loop.mp4?v=2"
+const posterSrc = PROFILE.showreel.posterSrc
+const animatedFallbackSrc = PROFILE.showreel.animatedFallbackSrc
+---
+
+<div
+  data-hero-media
+  data-fallback-video={fallbackVideoSrc}
+  data-animated-fallback={animatedFallbackSrc}
+  class="relative isolate z-0 aspect-[16/10] w-full overflow-hidden bg-neutral-950 md:absolute md:inset-0 md:-z-20 md:aspect-auto"
+>
+  <video
+    data-hero-video
+    src={videoSrc}
+    poster={posterSrc}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    disablepictureinpicture
+    disableremoteplayback
+    webkit-playsinline="true"
+    x5-playsinline="true"
+    x5-video-player-type="h5-page"
+    x5-video-player-fullscreen="false"
+    x-webkit-airplay="deny"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[56%_46%] motion-reduce:hidden md:object-[62%_center] lg:left-[6%] lg:object-[64%_center]"
+  ></video>
+
+  <img
+    data-hero-poster
+    src={posterSrc}
+    alt="Yang Zongye 三维产品动态作品主视觉"
+    loading="eager"
+    decoding="async"
+    class="pointer-events-none absolute inset-0 z-10 h-full w-full object-cover object-[56%_46%] opacity-100 transition-opacity duration-500 md:object-[62%_center] lg:left-[6%] lg:object-[64%_center]"
+  />
+
+  {/* Mobile-only bottom dissolve so the 16:10 video melts cleanly into the dark card body */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(180deg,rgba(8,8,8,0.16)_0%,transparent_30%,rgba(8,8,8,0.68)_78%,#080808_100%)] md:hidden"
+  ></div>
+</div>
+
+<script is:inline>
+  (function () {
+    const MODAL_EVENT = "portfolio:video-modal-toggle";
+
+    function initHeroBackground() {
+      const container = document.querySelector("[data-hero-media]");
+      if (!container || container.dataset.heroInit === "1") return;
+      container.dataset.heroInit = "1";
+
+      const video = container.querySelector("[data-hero-video]");
+      const poster = container.querySelector("[data-hero-poster]");
+      if (!video || !poster) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (reducedMotion.matches) {
+        video.style.visibility = "hidden";
+        return;
+      }
+
+      const fallbackVideoSrc = container.dataset.fallbackVideo || "/videos/hero-loop.mp4?v=2";
+      const animatedFallbackSrc = container.dataset.animatedFallback || "/thumbnails/hero-loop.webp";
+
+      let disposed = false;
+      let videoPlaying = false;
+      let fallbackActive = false;
+      let modalPaused = false;
+      let triedLocalMp4 = false;
+      let fallbackRequested = false;
+      let fallbackTimer = 0;
+
+      // Enforce muted + inline properties synchronously before first play()
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.loop = true;
+
+      function clearFallbackTimer() {
+        if (fallbackTimer) {
+          window.clearTimeout(fallbackTimer);
+          fallbackTimer = 0;
+        }
+      }
+
+      function revealVideo() {
+        if (disposed || fallbackActive) return;
+        videoPlaying = true;
+        clearFallbackTimer();
+        video.style.visibility = "";
+        poster.style.opacity = "0";
+      }
+
+      function activateAnimatedFallback() {
+        if (disposed || videoPlaying || fallbackRequested) return;
+        fallbackRequested = true;
+        clearFallbackTimer();
+
+        const loader = new Image();
+        loader.decoding = "async";
+        loader.onload = function () {
+          if (disposed || videoPlaying) return;
+          fallbackActive = true;
+          video.pause();
+          video.style.visibility = "hidden";
+          poster.src = animatedFallbackSrc;
+          poster.style.opacity = "1";
+        };
+        loader.src = animatedFallbackSrc;
+      }
+
+      function attemptPlay() {
+        if (disposed || fallbackActive || modalPaused || reducedMotion.matches || document.hidden) return;
+        video.defaultMuted = true;
+        video.muted = true;
+
+        if (!video.paused && video.readyState >= 2) {
+          revealVideo();
+          return;
+        }
+
+        try {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(function () {
+                if (!disposed && !video.paused) {
+                  revealVideo();
+                }
+              })
+              .catch(function (err) {
+                if (disposed) return;
+                // Autoplay blocked (iOS Low Power Mode, Android WeChat/WebView, etc.) -> switch to animated WebP immediately
+                if (!err || err.name !== "AbortError") {
+                  activateAnimatedFallback();
+                }
+              });
+          }
+        } catch {
+          activateAnimatedFallback();
+        }
+      }
+
+      function triggerWeixinPlay() {
+        if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
+          window.WeixinJSBridge.invoke("getNetworkType", {}, function () {
+            attemptPlay();
+          });
+        } else {
+          attemptPlay();
+        }
+      }
+
+      function onMediaReady() {
+        if (video.paused) {
+          attemptPlay();
+        } else {
+          revealVideo();
+        }
+      }
+
+      function onPlaying() {
+        revealVideo();
+      }
+
+      function onTimeUpdate() {
+        if (video.currentTime > 0.05 && !video.paused) {
+          revealVideo();
+          video.removeEventListener("timeupdate", onTimeUpdate);
+        }
+      }
+
+      function onVideoError() {
+        if (disposed) return;
+        if (!triedLocalMp4 && video.getAttribute("src") !== fallbackVideoSrc) {
+          triedLocalMp4 = true;
+          video.src = fallbackVideoSrc;
+          video.load();
+          attemptPlay();
+        } else {
+          activateAnimatedFallback();
+        }
+      }
+
+      function onVisibilityOrPageShow() {
+        if (!document.hidden && !modalPaused) {
+          attemptPlay();
+        }
+      }
+
+      function onModalToggle(event) {
+        const open = Boolean(event && event.detail && event.detail.open);
+        modalPaused = open;
+        if (open) {
+          video.pause();
+        } else if (videoPlaying) {
+          attemptPlay();
+        }
+      }
+
+      function cleanup() {
+        disposed = true;
+        clearFallbackTimer();
+        video.removeEventListener("loadedmetadata", onMediaReady);
+        video.removeEventListener("loadeddata", onMediaReady);
+        video.removeEventListener("canplay", onMediaReady);
+        video.removeEventListener("playing", onPlaying);
+        video.removeEventListener("timeupdate", onTimeUpdate);
+        video.removeEventListener("error", onVideoError);
+        document.removeEventListener("WeixinJSBridgeReady", triggerWeixinPlay, false);
+        document.removeEventListener("visibilitychange", onVisibilityOrPageShow);
+        window.removeEventListener("pageshow", onVisibilityOrPageShow);
+        window.removeEventListener(MODAL_EVENT, onModalToggle);
+        document.removeEventListener("astro:before-swap", cleanup);
+      }
+
+      video.addEventListener("loadedmetadata", onMediaReady);
+      video.addEventListener("loadeddata", onMediaReady);
+      video.addEventListener("canplay", onMediaReady);
+      video.addEventListener("playing", onPlaying);
+      video.addEventListener("timeupdate", onTimeUpdate);
+      video.addEventListener("error", onVideoError);
+      document.addEventListener("WeixinJSBridgeReady", triggerWeixinPlay, false);
+      document.addEventListener("visibilitychange", onVisibilityOrPageShow);
+      window.addEventListener("pageshow", onVisibilityOrPageShow);
+      window.addEventListener(MODAL_EVENT, onModalToggle);
+      document.addEventListener("astro:before-swap", cleanup, { once: true });
+
+      // Safety net: if a mobile/tablet browser silently blocks or stalls autoplay without rejecting, switch to animated WebP quickly
+      fallbackTimer = window.setTimeout(function () {
+        if (!disposed && !videoPlaying && (video.paused || video.currentTime === 0)) {
+          activateAnimatedFallback();
+        }
+      }, 900);
+
+      if (window.WeixinJSBridge) {
+        triggerWeixinPlay();
+      } else {
+        attemptPlay();
+      }
+    }
+
+    initHeroBackground();
+    if (!window.__heroBgPageLoadBound) {
+      window.__heroBgPageLoadBound = true;
+      document.addEventListener("astro:page-load", initHeroBackground);
+    }
+  })();
+</script>

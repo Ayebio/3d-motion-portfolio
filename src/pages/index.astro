@@ -1,6 +1,7 @@
 ---
 import { AboutSection } from "@/components/about/AboutSection"
-import { HeroBackgroundVideo, HeroCtaActions } from "@/components/hero/HeroMediaAndCta"
+import HeroBackgroundVideo from "@/components/hero/HeroBackgroundVideo.astro"
+import { HeroCtaActions } from "@/components/hero/HeroMediaAndCta"
 import { FadeIn } from "@/components/motion/FadeIn"
 import { FeaturedWorks } from "@/components/portfolio/FeaturedWorks"
 import { breakdowns } from "@/data/breakdowns"
@@ -15,7 +16,7 @@ const selectedProjects = featuredProjects.length > 0 ? featuredProjects : projec
 <BaseLayout>
   <section class="px-3.5 pb-6 pt-[calc(4.5rem+env(safe-area-inset-top))] sm:px-6 sm:pb-10 sm:pt-20">
     <div class="relative isolate mx-auto flex max-w-7xl flex-col overflow-hidden rounded-2xl border border-border/60 bg-neutral-950 shadow-soft-lg md:min-h-[clamp(27rem,54svh,35rem)] md:flex-row md:items-center lg:min-h-[clamp(32rem,74svh,45rem)]">
-      <HeroBackgroundVideo client:load />
+      <HeroBackgroundVideo />
       <div class="pointer-events-none absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,#080808_14%,rgba(8,8,8,0.82)_42%,rgba(8,8,8,0.16)_78%)] md:block lg:bg-[linear-gradient(90deg,#080808_16%,rgba(8,8,8,0.76)_35%,rgba(8,8,8,0.06)_72%)]"></div>
 
       <div class="relative z-10 -mt-5 w-full px-5 pb-6 pt-1 text-white sm:-mt-6 sm:px-8 sm:pb-8 md:mt-0 md:max-w-xl md:px-10 md:py-12 lg:max-w-2xl lg:px-16">

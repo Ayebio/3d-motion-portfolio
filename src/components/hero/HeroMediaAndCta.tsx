@@ -1,7 +1,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowDownRight, Download, Play, Sparkles, X } from "lucide-react"
+import { ArrowDownRight, Play, Sparkles, X } from "lucide-react"
 
 import { PROFILE } from "@/data/profile"
 import { attachVideoSource } from "@/lib/hls"
@@ -19,7 +19,7 @@ export function HeroCtaActions() {
   const [showreelOpen, setShowreelOpen] = React.useState(false)
   const [portalRoot, setPortalRoot] = React.useState<HTMLElement | null>(null)
   const showreelVideoRef = React.useRef<HTMLVideoElement>(null)
-  const { showreel, resumePdf } = PROFILE
+  const { showreel } = PROFILE
   const activeVideoSrc = showreel.ready ? showreel.src : showreel.previewLoopSrc
   const activeHlsSrc = showreel.ready ? showreel.hlsSrc : undefined
 
@@ -93,12 +93,11 @@ export function HeroCtaActions() {
         </button>
 
         <a
-          href={resumePdf}
-          download="Yang-Zongye-Resume.pdf"
+          href="#work"
           className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-sm font-medium text-white backdrop-blur-md outline-none hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/50 active:scale-[0.98] sm:h-10 sm:w-auto"
         >
-          <Download className="size-4" aria-hidden="true" />
-          下载简历 PDF
+          浏览精选作品
+          <ArrowDownRight className="size-4" aria-hidden="true" />
         </a>
       </div>
 

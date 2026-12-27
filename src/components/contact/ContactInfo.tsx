@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, Copy, Mail, MessageSquare, MapPin, Clock } from "lucide-react"
+import { Archive, Check, Copy, Mail, MapPin, MessageSquare } from "lucide-react"
 import { PROFILE } from "@/data/profile"
 
 const WECHAT_ID = "yzy18476923155"
@@ -17,14 +17,14 @@ export function ContactInfo() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-balance text-xs font-medium tracking-wide text-muted-foreground sm:tracking-[0.12em]">
-          {PROFILE.title}
+        <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted-foreground sm:text-xs sm:tracking-[0.26em]">
+          Personal Visual Archive / 个人商业视觉作品归档
         </p>
         <h1 className="mt-3 text-balance text-[1.75rem] font-bold tracking-tight text-foreground sm:mt-4 sm:text-5xl leading-[1.2] sm:leading-[1.15]">
-          期待新的工作机会
+          交流与联系
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-base">
-          我是杨宗烨，正在寻找资深三维动态设计、产品视觉与 3D + AI 方向的全职机会。欢迎招聘负责人和设计团队通过微信或邮件联系我，交流岗位需求或安排面试。
+          这里是杨宗烨的个人商业视觉作品归档（Personal Visual Archive），整理了近年来在智能硬件产品发布片、三维动态视觉与 3D + AI 工作流方面的已公开发布作品与个人视觉实验。欢迎同行交流、技术探讨或通过微信与邮件联系。
         </p>
       </div>
 
@@ -99,15 +99,15 @@ export function ContactInfo() {
         <div className="flex items-start gap-2">
           <MapPin className="size-4 shrink-0 text-primary" />
           <div>
-            <p className="font-medium text-foreground">意向城市</p>
-            <p className="mt-0.5">广州 / 深圳 / 东莞</p>
+            <p className="font-medium text-foreground">常驻城市</p>
+            <p className="mt-0.5">{PROFILE.location}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
-          <Clock className="size-4 shrink-0 text-primary" />
+          <Archive className="size-4 shrink-0 text-primary" />
           <div>
-            <p className="font-medium text-foreground">消息回复</p>
-            <p className="mt-0.5">工作日 24 小时内及时回复</p>
+            <p className="font-medium text-foreground">归档说明</p>
+            <p className="mt-0.5">仅收录已公开发布的商业影像与个人视觉实验</p>
           </div>
         </div>
       </div>

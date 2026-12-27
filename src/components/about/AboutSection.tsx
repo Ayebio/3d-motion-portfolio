@@ -1,6 +1,6 @@
-import { ArrowUpRight, Briefcase, Cpu, FileText, Layers, Sparkles } from "lucide-react"
+import { ArrowUpRight, Briefcase, Cpu, Layers, LayoutGrid, Sparkles } from "lucide-react"
 
-import { CORE_STRENGTHS, EXPERIENCES, PROFILE, SKILL_PIPELINES } from "@/data/profile"
+import { CORE_STRENGTHS, EXPERIENCES, SKILL_PIPELINES } from "@/data/profile"
 
 export function AboutSection() {
   return (
@@ -22,17 +22,17 @@ export function AboutSection() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href={PROFILE.resumeHref}
+              href="/archive"
               className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90 active:scale-[0.98]"
             >
-              <FileText className="size-3.5" aria-hidden="true" />
-              查看在线简历
+              <LayoutGrid className="size-3.5" aria-hidden="true" />
+              全部作品归档
             </a>
             <a
               href="/contact"
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card/85 px-5 text-xs font-medium text-foreground hover:bg-secondary active:scale-[0.98]"
             >
-              岗位沟通 / 面试邀约
+              交流与联系
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>

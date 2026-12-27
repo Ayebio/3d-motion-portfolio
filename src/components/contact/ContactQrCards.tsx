@@ -17,12 +17,12 @@ const QR_ITEMS: QrItem[] = [
   {
     id: "wechat",
     title: "微信扫码添加好友",
-    subtitle: "岗位沟通 / 面试邀约",
+    subtitle: "同行交流 / 视觉沟通",
     badge: "WeChat",
     accentDotClass: "bg-emerald-500",
     accountLabel: "微信号",
     accountValue: "yzy18476923155",
-    hint: "添加时请备注公司和岗位",
+    hint: "添加时欢迎备注来意",
     src: "/qr/wechat-qr.jpg",
   },
   {

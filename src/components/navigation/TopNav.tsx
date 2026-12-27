@@ -98,7 +98,7 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
       return (pathname === "/" && (homeSection === "work" || hash === "#work")) || pathname.startsWith("/projects/")
     }
     if (href === "/#about") {
-      return (pathname === "/" && (homeSection === "about" || hash === "#about")) || pathname.startsWith("/resume")
+      return pathname === "/" && (homeSection === "about" || hash === "#about")
     }
     return pathname.startsWith(href)
   }
@@ -112,7 +112,6 @@ export function TopNav({ initialPath = "/" }: TopNavProps) {
             className="flex items-center gap-2 rounded-full px-2 py-1.5 text-sm font-semibold tracking-tight text-foreground outline-none hover:opacity-75 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 sm:rounded-lg sm:py-2"
             aria-label="返回首页"
           >
-            <span className="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>Yang Zongye</span>
             <span className="hidden md:inline text-xs font-normal text-muted-foreground">· 3D Motion</span>
           </a>

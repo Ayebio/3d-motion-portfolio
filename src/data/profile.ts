@@ -27,7 +27,8 @@ export interface SkillPipelineItem {
 export const PROFILE = {
   name: "Yang Zongye",
   title: "资深三维动态设计师｜智能硬件 · 产品视觉 · 3D + AI",
-  location: "广深莞",
+  archiveTagline: "Personal Visual Archive · 个人商业视觉作品归档",
+  location: "广东 · 广州",
   wechat: "yzy18476923155",
   email: "2872594253@qq.com",
   xiaohongshuId: "1423352552",
@@ -44,8 +45,6 @@ export const PROFILE = {
     posterSrc: "/thumbnails/hero-poster.jpg",
     durationLabel: "68s",
   },
-  resumeHref: "/resume",
-  resumePdf: "/resume.pdf",
   footerPipeline: "Cinema 4D / Redshift / PFTrack / After Effects / DaVinci Resolve / 3D + AI Workflow",
 } as const
 
